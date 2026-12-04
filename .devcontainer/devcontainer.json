@@ -1,0 +1,32 @@
+{
+  // Nome do ambiente exibido no VS Code.
+  "name": "AccountingAgent",
+
+  // O contexto de build contém apenas os arquivos de .devcontainer.
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+
+  // Executa os processos remotos do VS Code sem privilégios de root.
+  "remoteUser": "vscode",
+
+  // Prepara o diretório de configuração do Codex.
+  "onCreateCommand": "mkdir -p -m 700 \"$HOME/.codex\"",
+  "waitFor": "onCreateCommand",
+
+  "customizations": {
+    "vscode": {
+      // Extensões para desenvolvimento Python e uso do Codex no container.
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "openai.chatgpt"
+      ],
+      "settings": {
+        // Caminho esperado quando o ambiente virtual do projeto for criado.
+        "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python"
+      }
+    }
+  }
+}
