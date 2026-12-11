@@ -95,3 +95,64 @@ Os resultados têm finalidade exclusivamente educacional. A validação profissi
 | **Total** | **234** | **685** | **390** | **919** |
 
 Os três experimentos consumiram 919 tokens em cinco chamadas. Pelos preços Standard do GPT-6 Luna usados na estimativa, de US$ 0,10 por milhão de tokens de entrada e US$ 0,50 por milhão de tokens de saída, o custo total estimado foi **US$ 0,0003659**. A conferência do valor efetivamente faturado no painel da API está pendente. [GPT-6 Luna — preços Standard](https://developers.openai.com/api/docs/models/gpt-6-luna)
+
+# Aula 2 — Evidências acadêmicas e locais
+
+## Resultados informados pela responsável
+
+O questionário da Aula 2 recebeu 100/100. O experimento complementar do Colab 01 comparou delimitadores Markdown e XML em 24 chamadas.
+
+| Delimitador | Respostas estruturalmente válidas | Tokens de entrada | Tokens de saída | Total |
+|---|---:|---:|---:|---:|
+| Markdown | 9/12 | 2.133 | 252 | 2.385 |
+| XML | 10/12 | 2.181 | 258 | 2.439 |
+| **Total** | **19/24** | **4.314** | **510** | **4.824** |
+
+Classificações sem fundamento suficiente passaram pelas validações estrutural e referencial. Uma diferença de um caso válido nessa amostra é insuficiente para afirmar superioridade geral de um formato.
+
+- **Colab 02.** Seis cenários offline aprovados e recuperação de erro em execução real.
+- **Colab 03.** Três TODOs implementados, seis cenários aprovados e execução real concluída.
+- **Desafio extra.** Oito verificações aprovadas, incluindo seis cenários de regressão.
+
+## Testes do repositório no Dev Container
+
+| Gate | Testes aprovados |
+|---|---:|
+| G01 | 7 |
+| G02.1 | 38 |
+| G02.2 | 66 |
+| G02.3 | 93 |
+
+A auditoria G02.4.1 reexecutou a suíte de 93 testes com respostas simuladas. O G02.4.2 acrescentou 14 testes offline, totalizando 107, reexecutados no G02.4.3a. A correspondência integral com os enunciados originais permanece pendente. [Notas de estudo da Aula 2](curso/aula-02-notas-de-estudo.md) · [Plano de validação e registro do G02](gates/G02.md)
+
+## Validação integrada do AccountingAgent — execução real aprovada
+
+O módulo foi executado uma única vez com:
+
+~~~bash
+.venv/bin/python -I -B -m accounting_agent.llm.integration_validation --execute-real
+~~~
+
+Configuração: gpt-6-luna, até seis chamadas e seis iterações, máximo de 300 tokens de saída por chamada, timeout de 30 segundos, zero retentativas automáticas, modo didático e orçamento estimado de USD 0,01. A aplicação forneceu explicitamente os fatos da conta de luz fictícia, sem extração autônoma pelo modelo.
+
+| Chamada | Entrada estimada | Entrada observada | Saída observada | Projeção preventiva (USD) | Custo estimado (USD) | Ação |
+|---|---:|---:|---:|---:|---:|---|
+| 1 | 5.048 | 1.253 | 70 | 0,0006548 | 0,0001603 | Consultou Energia elétrica |
+| 2 | 5.283 | 1.318 | 54 | 0,0006783 | 0,0001588 | Consultou Bancos |
+| 3 | 5.500 | 1.383 | 91 | 0,0007000 | 0,0001838 | Propôs e registrou o lançamento |
+| 4 | 6.075 | 1.580 | 43 | 0,0007575 | 0,0001795 | Confirmou e finalizou |
+| **Total** | **21.906** | **5.534** | **258** | **0,0027906** | **0,0006824** | **Quatro chamadas e quatro iterações** |
+
+O processo terminou com código 0, status `encerrado` e motivo `concluido`. Foram observados 5.792 tokens, sem erros ou consumo desconhecido. Foi confirmado um único registro fictício em memória, com débito em 4.1.05 — Energia elétrica, crédito em 1.1.01 — Bancos e valor `Decimal("890.00")`.
+
+As tarifas didáticas são USD 0,10 por milhão de tokens de entrada e USD 0,50 por milhão de saída. O saldo estimado foi USD 0,0093176, com uso estimado de 6,824% do orçamento. A cobrança efetiva permanece sem conferência.
+
+A execução offline padrão produziu a mesma sequência e o mesmo lançamento em quatro chamadas, com 820 tokens sintéticos e custo estimado de USD 0,000122. A projeção preventiva offline de USD 0,0027807 usou o histórico simulado. Na execução real, a entrada observada aumentou de 1.253 a 1.580 tokens conforme o contexto cresceu. A heurística superestimou a entrada nas quatro chamadas, com fator agregado de aproximadamente 3,96. A projeção preventiva também reservou até 300 tokens de saída por chamada, o que ajuda a explicar sua diferença em relação ao custo estimado pelos tokens observados.
+
+Uma execução de um único cenário é insuficiente para recalibrar a heurística. Ela também não estabelece um teto financeiro absoluto. A compatibilidade remota e a adequação do limite de 300 tokens foram demonstradas apenas para o cenário e a configuração registrados.
+
+Reprodução offline:
+
+~~~bash
+.venv/bin/python -I -B -m accounting_agent.llm.integration_validation
+~~~
