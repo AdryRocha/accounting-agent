@@ -1,6 +1,12 @@
 # Changelog
 
-## v0.2.0 — Preparada localmente
+## Em revisão — GPUB.2a
+
+- Apresentação profissional e navegação para a documentação técnica.
+- Metodologia por Gates, arquitetura atual, governança contábil, segurança e roadmap.
+- Registro dos resultados acadêmicos da Aula 3 e do escopo da v0.2.0. A implementação da v0.3.0 permanece planejada.
+
+## v0.2.0 — Publicada anteriormente
 
 - Integração da Aula 2 com prompts Markdown zero-shot e few-shot, modo JSON, schemas Pydantic, plano de contas didático e valores em Decimal.
 - Agent Loop com estado e histórico, ações permitidas, ferramentas simuladas, tratamento de ambiguidades, recuperação de falhas e motivos explícitos de parada.

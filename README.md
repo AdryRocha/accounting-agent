@@ -1,92 +1,109 @@
 # AccountingAgent
 
-O AccountingAgent (MeuAssistenteContábil) é o projeto integrador do curso **Engenharia de Agentes em Produção** do I2A2 Brasil. Usa Python e LangChain para estudar como um modelo propõe ações e como uma aplicação valida, executa e audita decisões em operações contábeis fictícias.
+![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-306998)
+![LangChain](https://img.shields.io/badge/LangChain-integração-235347)
+![UV 0.13.12 no Dev Container](https://img.shields.io/badge/UV-0.13.12-654ff0)
+![Licença MIT](https://img.shields.io/badge/licença-MIT-006b63)
 
-A versão publicada é **v0.1.0**, com os experimentos da Aula 1. A **v0.2.0 está em preparação**, com a integração da Aula 2 validada offline e em uma execução real autorizada do cenário fictício.
+O **AccountingAgent (MeuAssistenteContábil)** é um projeto educacional e experimental do curso **Engenharia de Agentes de IA em Produção — I2A2 Brasil**, série IA para Experts. O projeto usa operações contábeis fictícias para estudar como um modelo propõe ações, como a aplicação verifica essas propostas e onde uma decisão humana é necessária.
 
-## Funcionalidades
+## Estado do projeto
 
-- **Aula 1.** Três experimentos para observar variabilidade, reação à falta de dados e efeito do plano de contas no contexto.
-- **Aula 2.** Prompts Markdown zero-shot e few-shot, saídas JSON validadas com Pydantic, plano de contas didático, valores com Decimal, Agent Loop, supervisão humana e orçamento estimado.
-- **Registro fictício.** A aplicação fornece os fatos estruturados. O agente consulta as contas, propõe um lançamento e opera exclusivamente em memória.
+| Marco | Situação |
+| --- | --- |
+| **v0.1.0** | Integração inicial com LLM e experimentos da Aula 1. |
+| **v0.2.0** | Versão publicada anteriormente e presente na tag local. Integração da Aula 2 com Agent Loop, estado, orçamento e aprovação humana. |
+| **Aula 3** | Exercício acadêmico concluído. Os resultados pertencem aos notebooks. |
+| **v0.3.0** | Planejada. A implementação no repositório ainda está pendente. |
+| **Portfólio** | Documentação profissional em preparação. O repositório permanece privado enquanto as pendências pré-publicação estão abertas. |
+
+## O que a v0.2.0 faz
+
+- Executa experimentos sobre variabilidade do modelo, ausência de informação e efeito do contexto.
+- Usa prompts Markdown zero-shot e few-shot e valida decisões JSON com Pydantic.
+- Mantém estado e histórico de decisões, consulta um plano de contas didático e trata ambiguidades e falhas recuperáveis.
+- Confere contas, valores em `Decimal` e evidências textuais contra a operação fictícia fornecida pela aplicação.
+- Pausa para aprovação conforme a política, vincula a decisão humana à proposta pendente e evita duplicar o registro.
+- Estima o custo antes de uma chamada, contabiliza o uso observado e interrompe diante de limites ou consumo desconhecido.
+- Registra um lançamento fictício em memória e exige confirmação do resultado para concluir com sucesso.
+
+O escopo cobre aprendizagem e experimentação. Escrituração oficial, persistência contábil, apuração tributária e uso profissional em produção ficam fora da versão atual.
 
 ## Arquitetura
 
 ```mermaid
 flowchart TD
-    A["Descrição fictícia e fatos estruturados"] --> L["Agent Loop e estado"]
-    L --> P["Preparação do prompt e estimativa"]
-    P --> B{"Há margem no orçamento?"}
-    B -- Sim --> M["Adaptador do modelo"]
-    B -- Não --> E["Parada com motivo registrado"]
-    M --> C["Contabilização de uso"]
-    C -- "Orçamento atingido ou consumo desconhecido" --> E
-    C --> V["Validação Pydantic e regras da aplicação"]
-    V --> T["Ações validadas e ferramentas em memória"]
-    T -- "Proposta sujeita a aprovação" --> H["Pausa para aprovação humana"]
-    H -- "Proposta aprovada e registrada" --> L
-    T -- "Observação e estado atualizado" --> L
-    T -- "Resultado confirmado" --> E
+    A["Descrição fictícia e fatos confirmados"] --> B["Agent Loop e estado"]
+    B --> C["Prepara decisão e estima custo"]
+    C --> D{"Orçamento permite a chamada?"}
+    D -->|Sim| E["Adaptador LangChain ou resposta simulada"]
+    D -->|Não| X["Encerra com motivo"]
+    E --> F["Contabiliza uso observado"]
+    F -->|Limite ou consumo desconhecido| X
+    F -->|Uso conhecido e margem disponível| G["Valida JSON, ação e argumentos"]
+    G --> H["Executa ação autorizada pelas regras"]
+    H -->|Consulta ou falha recuperável| B
+    H -->|Proposta exige aprovação| I["Pausa para decisão humana"]
+    H -->|Proposta liberada pela política| J["Registro fictício em memória"]
+    I -->|Aprovação vinculada à proposta| J
+    I -->|Rejeição| X
+    J --> B
+    H -->|Esclarecimento ou finalização| X
 ```
 
-O diagrama mostra o caminho com orçamento. Os testes também podem injetar um decisor simples para exercitar o loop isoladamente.
+O diagrama mostra o caminho com orçamento. O loop também aceita um decisor injetado, usado para verificar regras e transições isoladamente. [Arquitetura técnica](docs/arquitetura.md)
 
-| Diretório | Conteúdo |
-|---|---|
-| `src/accounting_agent/llm/` | Cliente da Aula 1, prompts, adaptação JSON e orçamento |
-| `src/accounting_agent/agents/` | Estado, histórico, políticas e Agent Loop |
-| `src/accounting_agent/tools/` | Consultas e registros fictícios |
-| `tests/` | Testes offline das duas aulas |
-| `docs/` | Experimentos, evidências dos Gates e notas de estudo |
+## Tecnologias e estrutura
 
-Os schemas e o plano de contas estão na raiz do pacote `accounting_agent`.
+O pacote requer Python 3.12 ou superior. LangChain e `langchain-openai` integram o modelo, Pydantic valida as saídas, `python-dotenv` carrega a configuração local e pytest executa a suíte offline. UV resolve o ambiente a partir de `uv.lock`. O Dev Container usa Debian Bookworm, Python 3.12 e UV 0.13.12. [Dependências](pyproject.toml) · [Dockerfile](.devcontainer/Dockerfile)
 
-## Ambiente e testes
+| Caminho | Conteúdo |
+| --- | --- |
+| [`.devcontainer/`](.devcontainer/) | Dockerfile e configuração do VS Code Dev Containers. |
+| [`src/accounting_agent/agents/`](src/accounting_agent/agents/) | Agent Loop, tipos de estado e políticas de execução. |
+| [`src/accounting_agent/llm/`](src/accounting_agent/llm/) | Cliente, prompts, adaptação JSON, orçamento, experimentos e validação integrada. |
+| [`src/accounting_agent/tools/`](src/accounting_agent/tools/) | Consulta e registro contábil fictício. |
+| [`src/accounting_agent/`](src/accounting_agent/) | Configuração, schemas e plano de contas. `skills/` contém o inicializador do pacote. |
+| [`tests/`](tests/) | Testes offline das funcionalidades da v0.2.0 e regressão da Aula 1. |
+| [`docs/`](docs/README.md) | Arquitetura, metodologia, governança, roadmap, Gates e evidências. |
 
-Use Python **3.12 ou superior**, UV e o Dev Container do projeto. No terminal, a partir da raiz do repositório:
+## Reprodução com Docker, Dev Container e UV
+
+1. Com Docker em execução, abra o repositório no VS Code com a extensão Dev Containers.
+2. Na paleta de comandos, execute **Dev Containers: Reopen in Container**. O ambiente usa o usuário `vscode`. [Configuração do container](.devcontainer/devcontainer.json)
+3. No terminal do container, na raiz do projeto, prepare o ambiente com o lockfile.
 
 ```bash
 uv sync --locked
-.venv/bin/python -I -B -m pytest -p no:cacheprovider -q
 ```
 
-A instalação pode consultar o índice de pacotes. Com o ambiente preparado, os testes offline usam respostas simuladas e dispensam credenciais. A preparação da v0.2.0 registrou **107 testes aprovados**. Para reproduzir a validação integrada offline, sem credenciais:
-
-~~~bash
-.venv/bin/python -I -B -m accounting_agent.llm.integration_validation
-~~~
-
-O modo padrão simula as respostas e as métricas de uso. Para repetir o cenário com a API, é necessária autorização explícita e configuração local compatível:
-
-~~~bash
-.venv/bin/python -I -B -m accounting_agent.llm.integration_validation --execute-real
-~~~
-
-A execução real aprovada concluiu em quatro chamadas, com um único lançamento fictício de R$ 890,00. O custo estimado pelas tarifas didáticas foi de USD 0,0006824. A cobrança efetiva segue sem conferência. [Evidências da execução](docs/experimentos.md)
-
-## Experimentos da Aula 1
-
-Para a execução manual, configure um arquivo local `.env` a partir de [`.env.example`](.env.example), mantendo `OPENAI_API_KEY` fora do versionamento. O exemplo define `OPENAI_MODEL=gpt-6-luna`, `OPENAI_MAX_TOKENS=300` e `OPENAI_TIMEOUT_SECONDS=30`.
+A preparação pode consultar o índice de pacotes. Com o ambiente preparado, execute os testes e a validação integrada offline.
 
 ```bash
-.venv/bin/python -I -B -m accounting_agent.llm.experiments
+.venv/bin/python -I -B -m pytest -p no:cacheprovider -q
+.venv/bin/python -I -B -m accounting_agent.llm.integration_validation
 ```
 
-Uma execução completa faz cinco chamadas reais, sem retentativas automáticas. A validação integrada real da Aula 2 exige autorização própria. [Resultados experimentais](docs/experimentos.md) · [Gate G01](docs/gates/G01.md) · [Gate G02 e plano de validação](docs/gates/G02.md)
+Os dois comandos offline usam respostas simuladas e dispensam credenciais. Para um experimento real autorizado separadamente, use variáveis de ambiente ou um `.env` local a partir do [modelo de configuração](.env.example). Mantenha a chave de API fora do Git. O módulo integrado seleciona o modo real com a opção explícita `--execute-real`.
 
-## Segurança, governança e custo
+## Evidências
 
-A aplicação rejeita ações e argumentos fora do esquema, confere propostas com os fatos fornecidos e registra os motivos de parada. Propostas acima de R$ 10.000,00 pausam no modo didático. No modo supervisionado, cada proposta exige aprovação explícita. Use somente dados fictícios. O projeto tem finalidade didática. A validação contábil profissional e a escrituração oficial ficam fora do escopo.
+| Origem | Verificação | Execução real registrada |
+| --- | --- | --- |
+| **v0.1.0 · Aula 1** | 7 testes offline aprovados. | 5 chamadas nos experimentos. |
+| **v0.2.0 · Aula 2** | 107 testes offline aprovados. | 4 chamadas na validação integrada, 5.792 tokens observados e custo estimado de USD 0,0006824. |
+| **Aula 3 · exercício acadêmico** | 4 notebooks concluídos e 8 testes oficiais aprovados no exercício principal, conforme resultados informados pela responsável. | 4 chamadas, 1.906 tokens observados e custo estimado de USD 0,0002502. |
 
-No caminho com orçamento, o valor inicial é **USD 0,01 por execução**. A estimativa preventiva considera o contexto e o limite de saída. Após cada resposta, o sistema compara o custo estimado dos tokens observados com o orçamento. Consumo desconhecido interrompe novas chamadas. As tarifas são referências didáticas e o faturamento real pode diferir da projeção.
+Os custos usam tarifas didáticas. O faturamento efetivo da validação da v0.2.0 ficou sem conferência. Cada execução tem cenário e configuração próprios, portanto os números descrevem os respectivos experimentos. [G01](docs/gates/G01.md) · [G02](docs/gates/G02.md) · [Registro experimental](docs/experimentos.md) · [Aula 3 e roadmap](docs/roadmap.md)
 
-No Dev Container, o Bubblewrap pode falhar ao criar namespaces. Execuções necessárias fora do sandbox exigem aprovação manual pontual. [Diagnóstico do G00.3](docs/gates/G00.3.md)
+## Governança, segurança e desenvolvimento
 
-## Progresso
+A aplicação usa fatos fornecidos pela própria simulação. O modelo propõe e as regras determinísticas verificam se a ação pode prosseguir. O modo didático pede aprovação para valores acima de R$ 10.000,00. O modo supervisionado exige aprovação por proposta. O orçamento didático inicial da validação integrada é de USD 0,01 por execução. A estimativa depende do contexto e do limite de saída e pode divergir do faturamento.
 
-| Versão | Situação |
-|---|---|
-| v0.1.0 | Publicada. Experimentos da Aula 1. |
-| v0.2.0 | Em preparação. Integração da Aula 2 com 107 testes offline e validação real aprovada para um cenário. |
+A governança contábil prevê verificação de fontes oficiais, competência, jurisdição e vigência antes de aplicar regras brasileiras em trabalhos futuros. O material atual usa dados fictícios e tem finalidade educacional. [Governança contábil](docs/governanca-contabil.md) · [Segurança e relato de problemas](SECURITY.md)
 
-A release v0.2.0 aguarda revisão do conjunto candidato, autorização de staging e as aprovações de versionamento e publicação. [Histórico de versões](CHANGELOG.md) [Notas de estudo da Aula 2](docs/curso/aula-02-notas-de-estudo.md)
+O desenvolvimento segue Gates sob governança do [AGENTS.md](AGENTS.md). Cada incremento vincula escopo, requisitos, implementação, verificações, evidências e aprovação humana. O [roadmap](docs/roadmap.md) distingue marcos do curso e do monorepo. O [índice técnico](docs/README.md) reúne a metodologia, a arquitetura e os registros históricos.
+
+## Autoria, referências e licença
+
+Projeto de **AdryRocha**, desenvolvido no contexto do I2A2 Brasil. As referências acadêmicas e a origem das evidências ficam nos [registros dos Gates](docs/README.md#gates-e-evidências). A revisão de autorização dos materiais acadêmicos permanece aberta para a publicação. O código do projeto é distribuído sob a [licença MIT](LICENSE).
