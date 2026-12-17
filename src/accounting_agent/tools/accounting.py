@@ -1,7 +1,9 @@
 """Ferramentas determinísticas para um lançamento exclusivamente fictício."""
 
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from decimal import Decimal
+from typing import TypeVar
 
 from accounting_agent.chart_of_accounts import CHART_OF_ACCOUNTS, validate_account_code
 from accounting_agent.schemas import EntryProposal, parse_money
@@ -9,6 +11,25 @@ from accounting_agent.schemas import EntryProposal, parse_money
 
 class AccountingToolError(ValueError):
     """Falha recuperável de uma ferramenta didática."""
+
+    def __init__(self, message: str, *, public_code: str = "acao_rejeitada") -> None:
+        super().__init__(message)
+        self.public_code = public_code
+
+
+class TemporaryReadError(AccountingToolError):
+    """Falha transitória sinalizada somente por consultas seguras."""
+
+
+ReadResult = TypeVar("ReadResult")
+
+
+def retry_safe_read(read: Callable[[], ReadResult]) -> ReadResult:
+    """Repete uma consulta sem efeitos somente após falha transitória tipada."""
+    try:
+        return read()
+    except TemporaryReadError:
+        return read()
 
 
 @dataclass(frozen=True)
@@ -33,6 +54,41 @@ class SimulatedEntry:
 
     facts: OperationFacts
     evidence: str
+
+
+@dataclass(frozen=True)
+class SimulatedReversal:
+    """Contrapartida integral imutável, vinculada ao lançamento original."""
+
+    entry_id: str
+    original_entry_id: str
+    facts: OperationFacts
+    reason: str
+
+
+def lookup_balance(code: str, balances: Mapping[str, Decimal]) -> Decimal:
+    """Devolve exclusivamente um saldo fictício fornecido pela aplicação."""
+    balance = balances.get(code)
+    if balance is None:
+        raise AccountingToolError("Saldo fictício não informado para esta conta.", public_code="saldo_nao_informado")
+    if not isinstance(balance, Decimal) or not balance.is_finite() or balance.as_tuple().exponent < -2:
+        raise AccountingToolError("Saldo fictício incompatível com o formato monetário.")
+    return balance
+
+
+def prepare_reversal(
+    original: SimulatedEntry | None, original_id: str | None, target: str,
+    reason: str, reversal_id: str, existing: SimulatedReversal | None,
+) -> SimulatedReversal:
+    """Deriva o estorno exclusivamente dos fatos do lançamento confirmado."""
+    if original is None or original_id != target:
+        raise AccountingToolError("Lançamento original não encontrado.")
+    if existing is not None:
+        raise AccountingToolError("Lançamento original já estornado.")
+    facts = original.facts
+    return SimulatedReversal(
+        reversal_id, target, OperationFacts(facts.credit_code, facts.debit_code, facts.amount), reason,
+    )
 
 
 def lookup_account(code: str) -> str:

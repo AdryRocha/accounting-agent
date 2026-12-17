@@ -1,4 +1,4 @@
-# Arquitetura da v0.2.0
+# Arquitetura do AccountingAgent
 
 O AccountingAgent processa uma descrição fictícia e fatos estruturados fornecidos pela aplicação. O modelo propõe uma ação. O Agent Loop controla sua admissibilidade e aplica as regras do exercício.
 
@@ -11,6 +11,28 @@ O AccountingAgent processa uma descrição fictícia e fatos estruturados fornec
 | [Ferramentas](../src/accounting_agent/tools/accounting.py) e [plano de contas](../src/accounting_agent/chart_of_accounts.py) | Consulta, validação referencial e registro fictício em memória. |
 | [Orçamento](../src/accounting_agent/llm/budget.py) | Estimativa preventiva, uso observado e suspensão por limite ou consumo desconhecido. |
 | [Validação integrada](../src/accounting_agent/llm/integration_validation.py) | Ponto de entrada offline por padrão, com telemetria estruturada por tentativa. |
+
+## Adaptadores e regras compartilhadas
+
+```mermaid
+flowchart LR
+    F["Fatos fictícios e estado"] --> L["Agent Loop"]
+    L --> O["Orçamento preventivo"]
+    O --> J["Adaptador JSON Mode"]
+    O --> N["Adaptador Function Calling"]
+    O -->|Sem margem| X["Encerra com motivo"]
+    J --> C["Contabiliza uso antes da ação"]
+    N --> C
+    C -->|Limite ou consumo desconhecido| X
+    C -->|Margem disponível| V["Pydantic e regras determinísticas"]
+    V --> A["Ação autorizada"]
+    A -->|Aprovação exigida| H["Decisão humana"]
+    A -->|Sem pausa| R["Observação ou ToolMessage"]
+    H --> R
+    R --> L
+```
+
+O [adaptador JSON](../src/accounting_agent/llm/structured.py) valida a decisão estruturada da Aula 2. O [adaptador nativo](../src/accounting_agent/llm/tool_calling.py) valida uma chamada por turno no [catálogo de seis ferramentas](../src/accounting_agent/tools/registry.py). Os dois caminhos reutilizam loop, orçamento e regras. No caminho nativo, o resultado da proposta pendente é emitido com o identificador da chamada após a decisão humana.
 
 ## Ciclo de aprovação
 
@@ -37,6 +59,6 @@ sequenceDiagram
     end
 ```
 
-A validação da proposta é pré-requisito para o fluxo mostrado. A ferramenta verifica se as contas consultadas e o valor correspondem aos fatos e se o trecho apontado consta na descrição. A presença textual delimita a origem da evidência. Sua pertinência depende do cenário. Aplica-se um único registro por execução. Quando o loop recebe a ação de finalizar, confirma que o registro existe.
+A validação da proposta é pré-requisito para o fluxo mostrado. A ferramenta verifica se as contas consultadas e o valor correspondem aos fatos e se o trecho apontado consta na descrição. A presença textual delimita a origem da evidência. Sua pertinência depende do cenário. Aplica-se um único lançamento original por execução. O estorno integral acrescenta uma contrapartida vinculada ao original e sempre exige aprovação humana. Ao finalizar, o loop confirma o lançamento e, quando o cenário exigir, o estorno.
 
 O caminho com orçamento prepara a chamada localmente, compara a projeção com a margem, contabiliza o consumo observado após a resposta e só então processa a decisão. Respostas inválidas podem gerar consumo. Na falta de métricas válidas, o loop conserva o subtotal conhecido e bloqueia novas chamadas. Limites de iteração, erros consecutivos e repetição sem progresso também podem encerrar a execução. [Critérios e evidências do G02](gates/G02.md)

@@ -1,10 +1,19 @@
 # Changelog
 
-## Em revisão — GPUB.2a
+## v0.3.0 — Candidata à publicação
+
+- Function Calling com seis ferramentas autorizadas, Pydantic, JSON Schema e resultados correlacionados em `ToolMessage`.
+- Reutilização de Agent Loop, orçamento e aprovação. Proteção contra duplicidade e estorno integral em memória, validado offline e vinculado ao original.
+- 157 testes offline aprovados, incluindo 107 preservados. A validação real supervisionada concluiu em quatro chamadas, com 2.691 tokens, custo estimado de USD 0,0003991 e um lançamento fictício de R$ 890,00 após aprovação explícita.
+- Carregador real alinhado à v0.2.0 após bloqueio inicial sem chamadas. Simulação padrão e diagnósticos sem exposição de valores.
+
+[Registro do G03](docs/gates/G03.md) · [Evidências e comparação](docs/experimentos.md#aula-3--function-calling)
+
+## GPUB.2a — Documentação profissional
 
 - Apresentação profissional e navegação para a documentação técnica.
 - Metodologia por Gates, arquitetura atual, governança contábil, segurança e roadmap.
-- Registro dos resultados acadêmicos da Aula 3 e do escopo da v0.2.0. A implementação da v0.3.0 permanece planejada.
+- Registro dos resultados acadêmicos da Aula 3 e do escopo da v0.2.0.
 
 ## v0.2.0 — Publicada anteriormente
 

@@ -14,10 +14,9 @@ O **AccountingAgent (MeuAssistenteContábil)** é um projeto educacional e exper
 | **v0.1.0** | Integração inicial com LLM e experimentos da Aula 1. |
 | **v0.2.0** | Versão publicada anteriormente e presente na tag local. Integração da Aula 2 com Agent Loop, estado, orçamento e aprovação humana. |
 | **Aula 3** | Exercício acadêmico concluído. Os resultados pertencem aos notebooks. |
-| **v0.3.0** | Planejada. A implementação no repositório ainda está pendente. |
-| **Portfólio** | Documentação profissional em preparação. O repositório permanece privado enquanto as pendências pré-publicação estão abertas. |
+| **v0.3.0** | Candidata à publicação. Function Calling integrado, 157 testes offline e uma validação real supervisionada aprovada. |
 
-## O que a v0.2.0 faz
+## Funcionalidades
 
 - Executa experimentos sobre variabilidade do modelo, ausência de informação e efeito do contexto.
 - Usa prompts Markdown zero-shot e few-shot e valida decisões JSON com Pydantic.
@@ -29,6 +28,9 @@ O **AccountingAgent (MeuAssistenteContábil)** é um projeto educacional e exper
 
 O escopo cobre aprendizagem e experimentação. Escrituração oficial, persistência contábil, apuração tributária e uso profissional em produção ficam fora da versão atual.
 
+- Oferece seis ferramentas autorizadas em Function Calling e devolve resultados correlacionados com `ToolMessage`.
+- Valida estorno integral fictício em memória com aprovação humana explícita e preservação do original. O estorno foi exercitado offline.
+
 ## Arquitetura
 
 ```mermaid
@@ -36,9 +38,11 @@ flowchart TD
     A["Descrição fictícia e fatos confirmados"] --> B["Agent Loop e estado"]
     B --> C["Prepara decisão e estima custo"]
     C --> D{"Orçamento permite a chamada?"}
-    D -->|Sim| E["Adaptador LangChain ou resposta simulada"]
+    D -->|Modo JSON| E["Adaptador JSON Mode"]
+    D -->|Function Calling| N["Adaptador de ferramentas"]
     D -->|Não| X["Encerra com motivo"]
     E --> F["Contabiliza uso observado"]
+    N --> F
     F -->|Limite ou consumo desconhecido| X
     F -->|Uso conhecido e margem disponível| G["Valida JSON, ação e argumentos"]
     G --> H["Executa ação autorizada pelas regras"]
@@ -47,7 +51,8 @@ flowchart TD
     H -->|Proposta liberada pela política| J["Registro fictício em memória"]
     I -->|Aprovação vinculada à proposta| J
     I -->|Rejeição| X
-    J --> B
+    J --> K["Observação ou ToolMessage correlacionada"]
+    K --> B
     H -->|Esclarecimento ou finalização| X
 ```
 
@@ -64,7 +69,7 @@ O pacote requer Python 3.12 ou superior. LangChain e `langchain-openai` integram
 | [`src/accounting_agent/llm/`](src/accounting_agent/llm/) | Cliente, prompts, adaptação JSON, orçamento, experimentos e validação integrada. |
 | [`src/accounting_agent/tools/`](src/accounting_agent/tools/) | Consulta e registro contábil fictício. |
 | [`src/accounting_agent/`](src/accounting_agent/) | Configuração, schemas e plano de contas. `skills/` contém o inicializador do pacote. |
-| [`tests/`](tests/) | Testes offline das funcionalidades da v0.2.0 e regressão da Aula 1. |
+| [`tests/`](tests/) | Testes offline das três aulas, incluindo contratos, protocolo e integração. |
 | [`docs/`](docs/README.md) | Arquitetura, metodologia, governança, roadmap, Gates e evidências. |
 
 ## Reprodução com Docker, Dev Container e UV
@@ -82,9 +87,10 @@ A preparação pode consultar o índice de pacotes. Com o ambiente preparado, ex
 ```bash
 .venv/bin/python -I -B -m pytest -p no:cacheprovider -q
 .venv/bin/python -I -B -m accounting_agent.llm.integration_validation
+.venv/bin/python -I -B -m accounting_agent.llm.tool_calling_validation
 ```
 
-Os dois comandos offline usam respostas simuladas e dispensam credenciais. Para um experimento real autorizado separadamente, use variáveis de ambiente ou um `.env` local a partir do [modelo de configuração](.env.example). Mantenha a chave de API fora do Git. O módulo integrado seleciona o modo real com a opção explícita `--execute-real`.
+Os comandos offline usam respostas simuladas e dispensam credenciais. Para um experimento real autorizado separadamente, use variáveis de ambiente ou um `.env` local a partir do [modelo de configuração](.env.example). Mantenha a chave de API fora do Git. Os módulos integrados selecionam o modo real com a opção explícita `--execute-real`. O caminho com ferramentas exige terminal interativo para a aprovação.
 
 ## Evidências
 
@@ -92,9 +98,10 @@ Os dois comandos offline usam respostas simuladas e dispensam credenciais. Para 
 | --- | --- | --- |
 | **v0.1.0 · Aula 1** | 7 testes offline aprovados. | 5 chamadas nos experimentos. |
 | **v0.2.0 · Aula 2** | 107 testes offline aprovados. | 4 chamadas na validação integrada, 5.792 tokens observados e custo estimado de USD 0,0006824. |
+| **v0.3.0 · candidata** | 157 testes offline aprovados, com 107 preservados e 50 novos. | 4 chamadas, 2.691 tokens observados e custo estimado de USD 0,0003991. |
 | **Aula 3 · exercício acadêmico** | 4 notebooks concluídos e 8 testes oficiais aprovados no exercício principal, conforme resultados informados pela responsável. | 4 chamadas, 1.906 tokens observados e custo estimado de USD 0,0002502. |
 
-Os custos usam tarifas didáticas. O faturamento efetivo da validação da v0.2.0 ficou sem conferência. Cada execução tem cenário e configuração próprios, portanto os números descrevem os respectivos experimentos. [G01](docs/gates/G01.md) · [G02](docs/gates/G02.md) · [Registro experimental](docs/experimentos.md) · [Aula 3 e roadmap](docs/roadmap.md)
+Os custos usam tarifas didáticas. O faturamento efetivo da validação da v0.2.0 ficou sem conferência. Cada execução tem cenário e configuração próprios, portanto os números descrevem os respectivos experimentos. [G01](docs/gates/G01.md) · [G02](docs/gates/G02.md) · [G03](docs/gates/G03.md) · [Registro experimental](docs/experimentos.md) · [Aula 3 e roadmap](docs/roadmap.md)
 
 ## Governança, segurança e desenvolvimento
 
@@ -106,4 +113,4 @@ O desenvolvimento segue Gates sob governança do [AGENTS.md](AGENTS.md). Cada in
 
 ## Autoria, referências e licença
 
-Projeto de **AdryRocha**, desenvolvido no contexto do I2A2 Brasil. As referências acadêmicas e a origem das evidências ficam nos [registros dos Gates](docs/README.md#gates-e-evidências). A revisão de autorização dos materiais acadêmicos permanece aberta para a publicação. O código do projeto é distribuído sob a [licença MIT](LICENSE).
+Projeto de **AdryRocha**, desenvolvido no contexto do I2A2 Brasil. As referências acadêmicas e a origem das evidências ficam nos [registros dos Gates](docs/README.md#gates-e-evidências). O repositório registra sínteses autorais e evidências dos exercícios desenvolvidos. O código do projeto é distribuído sob a [licença MIT](LICENSE).

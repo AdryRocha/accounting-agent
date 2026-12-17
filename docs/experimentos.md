@@ -156,3 +156,29 @@ Reprodução offline:
 ~~~bash
 .venv/bin/python -I -B -m accounting_agent.llm.integration_validation
 ~~~
+
+# Aula 3 — Function Calling
+
+A execução real supervisionada reutilizou a conta de energia fictícia de R$ 890,00. A aplicação confirmou débito em 4.1.05 — Energia elétrica e crédito em 1.1.01 — Bancos. A responsável aprovou a proposta antes do registro em memória. O processo encerrou com código 0 e motivo `concluido`, sem estorno.
+
+| Chamada | Ferramenta | Entrada projetada | Entrada observada | Saída observada | Projeção (USD) | Custo estimado (USD) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | `consultar_plano_de_contas` | 2.915 | 491 | 77 | 0,0004415 | 0,0000876 |
+| 2 | `consultar_plano_de_contas` | 3.469 | 549 | 28 | 0,0004969 | 0,0000689 |
+| 3 | `registrar_lancamento` | 4.012 | 607 | 206 | 0,0005512 | 0,0001637 |
+| 4 | `finalizar` | 4.704 | 719 | 14 | 0,0006204 | 0,0000789 |
+| **Total** | | **15.100** | **2.366** | **325** | **0,0021100** | **0,0003991** |
+
+Houve quatro iterações e 2.691 tokens observados. O custo estimado equivaleu a 3,991% do orçamento de USD 0,01. As projeções reservaram 300 tokens de saída por chamada. A referência didática foi de USD 0,10 por milhão de tokens de entrada e USD 0,50 por milhão de saída. O faturamento efetivo não foi conferido.
+
+| Métrica | v0.2.0 · JSON Mode | v0.3.0 candidata · Function Calling |
+| --- | ---: | ---: |
+| Chamadas | 4 | 4 |
+| Tokens de entrada | 5.534 | 2.366 |
+| Tokens de saída | 258 | 325 |
+| Tokens totais | 5.792 | 2.691 |
+| Custo estimado (USD) | 0,0006824 | 0,0003991 |
+
+Na execução observada, Function Calling usou 53,5% menos tokens totais e apresentou custo estimado 41,5% menor, com aumento de 67 tokens de saída. As duas execuções usaram o mesmo cenário fictício e modelo. Os prompts, o protocolo, a serialização do contexto e a aprovação explícita no G03 diferiram. Uma execução por caminho não permite atribuir causalidade ao protocolo. Os resultados do notebook são evidências acadêmicas com condições próprias.
+
+O [G03](gates/G03.md#configuração-e-validação-real) registra a falha inicial sem envio nem custo, a correção do carregador e a verificação independente do bloqueio preventivo por orçamento.
