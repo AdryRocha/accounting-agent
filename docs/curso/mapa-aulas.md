@@ -17,6 +17,14 @@
 - Retentativas tipadas em leituras
 - Estorno por contrapartida e finalização explícita
 
+## Desafio do Ciclo 1 · Planning & Execution
+
+- Planner JSON e plano registrado antes das ferramentas
+- Executor via Function Calling, catálogo por ferramenta e orçamento compartilhado
+- Partidas em Decimal, aprovação humana e finalização explícita
+- Validação real supervisionada: A, B2 e C2 concluídas
+- B1 e C1: pedidos de esclarecimento preservados
+
 ## Planejadas · temas a confirmar
 
 ### Aula 4

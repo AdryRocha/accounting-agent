@@ -5,6 +5,8 @@ from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Literal
 
+from accounting_agent.planning import PlannedCatalogDecision, PlannedEntryDecision
+
 from accounting_agent.schemas import (
     ClarifyDecision, FinalizeDecision, LookupDecision, ProposalDecision, StrictModel,
 )
@@ -38,6 +40,7 @@ class AcademicReversalDecision(StrictModel):
 ToolDecision = (
     LookupDecision | ProposalDecision | ClarifyDecision | FinalizeDecision
     | BalanceDecision | ReversalDecision | AcademicReversalDecision
+    | PlannedCatalogDecision | PlannedEntryDecision
 )
 
 

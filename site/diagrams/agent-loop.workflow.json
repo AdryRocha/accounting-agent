@@ -2,7 +2,7 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "AccountingAgent · Agent Loop",
+    "title": "AccountingAgent · Planning & Execution",
     "locale": "pt-BR",
     "output": "agent-loop.html"
   },
@@ -20,6 +20,7 @@
     "prepare",
     "usage",
     "dispatch",
+    "approval",
     "next"
   ],
   "nodes": [
@@ -28,8 +29,8 @@
       "lane": "loop",
       "col": 0,
       "type": "backend",
-      "label": "Preparar chamada",
-      "sublabel": "agents/loop.py · _next_reply",
+      "label": "Gerar plano JSON",
+      "sublabel": "llm/planner.py · PlannerReply",
       "width": 205
     },
     {
@@ -37,8 +38,8 @@
       "lane": "loop",
       "col": 1,
       "type": "security",
-      "label": "Orçamento e uso",
-      "sublabel": "llm/budget.py",
+      "label": "Medir e registrar plano",
+      "sublabel": "llm/budget.py · _before_tools",
       "width": 205
     },
     {
@@ -46,8 +47,8 @@
       "lane": "loop",
       "col": 2,
       "type": "backend",
-      "label": "Validar e executar",
-      "sublabel": "agents/loop.py · _execute",
+      "label": "Consultar e validar partidas",
+      "sublabel": "PlanningLoop · _execute",
       "width": 205
     },
     {
@@ -55,8 +56,8 @@
       "lane": "loop",
       "col": 3,
       "type": "backend",
-      "label": "Registrar e reavaliar",
-      "sublabel": "agents/loop.py · run",
+      "label": "Registrar e finalizar",
+      "sublabel": "AgentLoop · finalizar",
       "width": 205
     },
     {
@@ -93,7 +94,7 @@
     },
     {
       "id": "outcome",
-      "from": "dispatch",
+      "from": "approval",
       "to": "next",
       "variant": "emphasis"
     },
@@ -113,9 +114,10 @@
   "cards": [
     {
       "dot": "emerald",
-      "title": "Resultado da iteração",
+      "title": "Evidência da execução",
       "items": [
-        "O laço volta a preparar uma decisão quando há continuidade. A parada explícita exige o resultado esperado."
+        "Cada ferramenta corresponde à primeira etapa pendente. Falhas preservam essa posição.",
+        "O registro aprovado mantém valor, histórico e justificativa. A ferramenta finalizar confirma o resultado."
       ]
     }
   ]

@@ -46,6 +46,7 @@ class StopReason(StrEnum):
     BUDGET_LIMIT = "limite_de_orcamento"
     UNKNOWN_USAGE = "consumo_desconhecido"
     INVALID_TOOL_PROTOCOL = "protocolo_de_ferramenta_invalido"
+    INVALID_PLAN = "plano_invalido"
 
 
 @dataclass(frozen=True)

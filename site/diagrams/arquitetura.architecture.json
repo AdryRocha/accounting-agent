@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "AccountingAgent · arquitetura",
+    "title": "AccountingAgent · arquitetura do Ciclo 1",
     "locale": "pt-BR",
     "output": "arquitetura.html"
   },
@@ -13,20 +13,20 @@
     {
       "id": "facts",
       "type": "external",
-      "label": "Operação fictícia",
-      "sublabel": "tools/accounting.py · OperationFacts"
+      "label": "Texto livre e premissa",
+      "sublabel": "agents/planning_loop.py · PlanningState"
     },
     {
       "id": "loop",
       "type": "backend",
-      "label": "Agent Loop",
-      "sublabel": "agents/loop.py · agents/state.py"
+      "label": "PlanningLoop",
+      "sublabel": "agents/planning_loop.py · AgentLoop"
     },
     {
       "id": "adapter",
       "type": "backend",
-      "label": "Adaptadores LLM",
-      "sublabel": "llm/tool_calling.py · llm/structured.py"
+      "label": "Planner e Executor",
+      "sublabel": "llm/planner.py · llm/tool_calling.py"
     },
     {
       "id": "budget",
@@ -38,7 +38,7 @@
       "id": "tools",
       "type": "backend",
       "label": "Ferramentas e regras",
-      "sublabel": "tools/registry.py · tools/accounting.py"
+      "sublabel": "chart_of_accounts.py · planning.py"
     },
     {
       "id": "human",
@@ -52,13 +52,13 @@
       "id": "intake",
       "from": "facts",
       "to": "loop",
-      "label": "Fatos confirmados"
+      "label": "Entrada da operação"
     },
     {
       "id": "prepare",
       "from": "loop",
       "to": "adapter",
-      "label": "Prepara decisão"
+      "label": "Planeja e executa"
     },
     {
       "id": "cost",
@@ -84,7 +84,8 @@
       "dot": "emerald",
       "title": "Estado contábil em memória",
       "items": [
-        "O catálogo precede o despacho. As regras contábeis validam a proposta e preservam o original no estorno."
+        "Planner e Executor usam o mesmo orçamento.",
+        "O histórico registra o plano antes do despacho. O catálogo oficial chega por ferramenta."
       ]
     }
   ]

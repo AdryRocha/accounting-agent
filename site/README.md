@@ -10,7 +10,7 @@ python3 site/verify.py /tmp/accounting-portal-gdoc1
 python3 -m http.server 8000 --bind 127.0.0.1 --directory /tmp/accounting-portal-gdoc1
 ```
 
-Abra `http://127.0.0.1:8000/`. Escolha um diretório de saída novo em cada build. O gerador usa uma lista explícita de arquivos, que cobre o portal, a árvore de estudos, os seis ADRs, os três registros locais e os dois HTML do Archify com seus avisos. Links de código apontam para o baseline publicado. O portal identifica evidências locais separadamente.
+Abra `http://127.0.0.1:8000/`. Escolha um diretório de saída novo em cada build. O gerador usa uma lista explícita de arquivos para o portal, a árvore de estudos, os ADRs selecionados, os Gates e os dois HTML do Archify com seus avisos. Os links de código apontam para tags publicadas. Os indicadores da v0.4.0 distinguem testes offline de sessões reais. A base de identificação acadêmica fica fora da lista publicável e do Git.
 
 ## Ferramentas avaliadas
 

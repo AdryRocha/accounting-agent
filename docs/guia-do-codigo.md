@@ -1,5 +1,18 @@
 # Guia didático do código
 
+## Planning & Execution do Ciclo 1
+
+| Módulo | Ponto de leitura |
+| --- | --- |
+| [planning.py](../src/accounting_agent/planning.py) | `ExecutionPlan` guarda etapas imutáveis. `validate_plan` confere ordem, evidência literal e valor monetário. |
+| [llm/planner.py](../src/accounting_agent/llm/planner.py) | `prepare_planner` monta a chamada JSON adiada e mantém a premissa em campo separado. O retorno bruto fica disponível apenas para a validação e a medição da chamada. |
+| [agents/planning_loop.py](../src/accounting_agent/agents/planning_loop.py) | `PlanningLoop` registra o plano antes do Executor, controla correspondência de etapa e só avança a etapa de escrita depois da aprovação. `prepare_cycle_entry` confere as partidas. `PlanningState.report` reúne o histórico e o resultado. |
+| [chart_of_accounts.py](../src/accounting_agent/chart_of_accounts.py) | `CYCLE_ONE_CHART` define o catálogo oficial do Ciclo 1, acessado pela ferramenta de consulta. |
+
+Para seguir uma operação sem credenciais, acompanhe a fixture A, B ou C em [test_planning_execution.py](../tests/test_planning_execution.py). Compare a pausa e a retomada simuladas com as [cinco sessões reais](experimentos.md#ciclo-1--planning--execution). A seção a seguir documenta o caminho histórico que a regressão também cobre.
+
+## Caminho histórico
+
 A aplicação recebe uma descrição fictícia e, quando disponíveis, fatos estruturados confirmados. O modelo sugere uma ação. O Agent Loop governa a execução e mantém o estado em memória.
 
 | Módulo | Classes, funções e papel no fluxo |

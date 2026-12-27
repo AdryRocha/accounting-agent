@@ -171,7 +171,7 @@ A execução real supervisionada reutilizou a conta de energia fictícia de R$ 8
 
 Houve quatro iterações e 2.691 tokens observados. O custo estimado equivaleu a 3,991% do orçamento de USD 0,01. As projeções reservaram 300 tokens de saída por chamada. A referência didática foi de USD 0,10 por milhão de tokens de entrada e USD 0,50 por milhão de saída. O faturamento efetivo não foi conferido.
 
-| Métrica | v0.2.0 · JSON Mode | v0.3.0 candidata · Function Calling |
+| Métrica | v0.2.0 · JSON Mode | v0.3.0 · Function Calling |
 | --- | ---: | ---: |
 | Chamadas | 4 | 4 |
 | Tokens de entrada | 5.534 | 2.366 |
@@ -182,3 +182,20 @@ Houve quatro iterações e 2.691 tokens observados. O custo estimado equivaleu a
 Na execução observada, Function Calling usou 53,5% menos tokens totais e apresentou custo estimado 41,5% menor, com aumento de 67 tokens de saída. As duas execuções usaram o mesmo cenário fictício e modelo. Os prompts, o protocolo, a serialização do contexto e a aprovação explícita no G03 diferiram. Uma execução por caminho não permite atribuir causalidade ao protocolo. Os resultados do notebook são evidências acadêmicas com condições próprias.
 
 O [G03](gates/G03.md#configuração-e-validação-real) registra a falha inicial sem envio nem custo, a correção do carregador e a verificação independente do bloqueio preventivo por orçamento.
+
+## Ciclo 1 — Planning & Execution
+
+Cinco sessões independentes exercitaram o Planner e, quando houve plano válido, o Executor via LangChain e Function Calling. A recebeu a premissa acadêmica de reconhecimento pendente. B1 e C1 preservaram os enunciados sem premissa adicional e pararam para esclarecimento. B2 e C2 receberam as respostas humanas em campo separado e retomaram o mesmo fluxo em sessões novas.
+
+| Sessão | Resultado observado | Chamadas / iterações | Tokens de entrada | Tokens de saída | Custo estimado (USD) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| A | Aluguel fictício registrado após aprovação. `concluido`. | 4 / 4 | 2.396 | 540 | 0,0005096 |
+| B1 | Pergunta sobre reconhecimento prévio da compra. `informacoes_insuficientes`. | 1 / 1 | 598 | 173 | 0,0001463 |
+| C1 | Pergunta sobre reconhecimento prévio do direito a receber. `informacoes_insuficientes`. | 1 / 1 | 607 | 80 | 0,0001007 |
+| B2 | Compra fictícia de R$ 480,00 registrada após aprovação. `concluido`. | 4 / 4 | 2.320 | 515 | 0,0004895 |
+| C2 | Liquidação fictícia de R$ 1.200,00 registrada após aprovação. `concluido`. | 4 / 4 | 2.399 | 461 | 0,0004704 |
+| **Total** | **Três lançamentos em memória, dois esclarecimentos e zero falhas técnicas.** | **14 / 14** | **8.320** | **1.769** | **0,0017165** |
+
+Os 10.089 tokens descrevem as cinco trajetórias observadas. B1 e C1 consumiram apenas a chamada de planejamento. B2 e C2 incluíram consulta ao catálogo oficial, proposta validada, aprovação humana individual e finalização explícita. Os custos usam as tarifas didáticas, e o total soma orçamentos de sessões independentes.
+
+[Evidência original A](gates/G04.5.md) · [Evidências originais B1 e C1](gates/G04.5-comparativo.md) · [Evidências B2 e C2](gates/G04.5-B2-C2.md) · [Matriz final dos oito requisitos](gates/G04.6.md)

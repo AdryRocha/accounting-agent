@@ -1,7 +1,7 @@
 """Ferramentas determinísticas para um lançamento exclusivamente fictício."""
 
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass
+from dataclasses import InitVar, dataclass
 from decimal import Decimal
 from time import sleep
 from typing import TypeVar
@@ -42,10 +42,14 @@ class OperationFacts:
     debit_code: str
     credit_code: str
     amount: Decimal
+    chart: InitVar[Mapping[str, str] | None] = None
 
-    def __post_init__(self) -> None:
-        validate_account_code(self.debit_code)
-        validate_account_code(self.credit_code)
+    def __post_init__(self, chart: Mapping[str, str] | None) -> None:
+        if chart is None:
+            validate_account_code(self.debit_code)
+            validate_account_code(self.credit_code)
+        elif not {self.debit_code, self.credit_code} <= chart.keys():
+            raise ValueError("Conta inexistente no plano selecionado.")
         if self.debit_code == self.credit_code:
             raise ValueError("As contas de débito e crédito devem ser distintas.")
         object.__setattr__(self, "amount", parse_money(self.amount))

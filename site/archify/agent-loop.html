@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="dark light">
   <meta name="generator" content="archify 3.4.0">
   <meta name="archify-reader-contract" content="declared-wide-v1">
-  <title>Diagrama AccountingAgent · Agent Loop</title>
+  <title>Diagrama AccountingAgent · Planning &amp; Execution</title>
   <script>
     // Resolve the theme before first paint so light-preference users don't
     // see a dark flash. The toolbar script below re-applies with UI state.
@@ -7551,7 +7551,7 @@ Licensed under the SIL Open Font License, Version 1.1 (full text above).
            data-preset-badge-blueprint="PLANTA / REV 01"
            data-preset-badge-editorial="EDITORIAL / NOTA DE CAMPO">
         <div class="pulse-dot"></div>
-        <h1>AccountingAgent · Agent Loop</h1>
+        <h1>AccountingAgent · Planning &amp; Execution</h1>
       </div>
     </div>
 
@@ -7563,7 +7563,7 @@ Licensed under the SIL Open Font License, Version 1.1 (full text above).
     <div class="diagram-container" data-detail-level="read"
          data-preset-badge-editorial-plate="ARCHIFY / PRANCHA 04">
       <svg viewBox="0 0 988 360" data-layout-contract="readable-v2" role="img" lang="pt-BR" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="standard" data-quality-gates="advisory" data-node-ui="">
-        <title id="archify-diagram-title">AccountingAgent · Agent Loop</title>
+        <title id="archify-diagram-title">AccountingAgent · Planning &amp; Execution</title>
         <desc id="archify-diagram-description">Um diagrama de fluxo de trabalho gerado pelo Archify.</desc>
         <!-- Definitions -->
         <defs>
@@ -7634,62 +7634,62 @@ Licensed under the SIL Open Font License, Version 1.1 (full text above).
 
 
         <!-- Edge paths -->
-        <path data-edge-from="usage" data-edge-to="stop" data-edge-key="0" data-edge-id="budget_stop" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="387.5,145;387.5,217" d="M 387.5 145 L 387.5 217" class="a-security" data-animate="edge" style="--step:4" stroke-width="1.4" marker-start="url(#edge-port-security)" marker-end="url(#arrowhead-security)"/>
-        <path data-edge-from="dispatch" data-edge-to="next" data-edge-key="1" data-edge-id="outcome" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="727,119;759,119" d="M 727 119 L 759 119" class="a-emphasis" data-animate="edge" style="--step:2" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
-        <path data-edge-from="dispatch" data-edge-to="approval" data-edge-key="2" data-edge-id="pause" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="624.5,145;624.5,217" d="M 624.5 145 L 624.5 217" class="a-security" data-animate="edge" style="--step:6" stroke-width="1.4" marker-start="url(#edge-port-security)" marker-end="url(#arrowhead-security)"/>
+        <path data-edge-from="usage" data-edge-to="stop" data-edge-key="0" data-edge-id="budget_stop" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="387.5,145;387.5,217" d="M 387.5 145 L 387.5 217" class="a-security" data-animate="edge" style="--step:5" stroke-width="1.4" marker-start="url(#edge-port-security)" marker-end="url(#arrowhead-security)"/>
+        <path data-edge-from="approval" data-edge-to="next" data-edge-key="1" data-edge-id="outcome" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="727,243;861.5,243;861.5,145" d="M 727 243 L 849.5 243 Q 861.5 243 861.5 231 L 861.5 145" class="a-emphasis" data-animate="edge" style="--step:3" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="dispatch" data-edge-to="approval" data-edge-key="2" data-edge-id="pause" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="624.5,145;624.5,217" d="M 624.5 145 L 624.5 217" class="a-security" data-animate="edge" style="--step:2" stroke-width="1.4" marker-start="url(#edge-port-security)" marker-end="url(#arrowhead-security)"/>
         <path data-edge-from="prepare" data-edge-to="usage" data-edge-key="3" data-edge-id="prepared" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="253,119;285,119" d="M 253 119 L 285 119" class="a-emphasis" data-animate="edge" style="--step:0" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
         <path data-edge-from="usage" data-edge-to="dispatch" data-edge-key="4" data-edge-id="valid" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="490,119;522,119" d="M 490 119 L 522 119" class="a-default" data-animate="edge" style="--step:1" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
 
         <!-- Nodes -->
-        <g id="node-prepare" data-node-id="prepare" data-node-label="Preparar chamada" tabindex="0" role="button" aria-label="Focar Preparar chamada, agents/loop.py · _next_reply, Agent Loop" aria-pressed="false" data-node-kind="backend" data-node-sublabel="agents/loop.py · _next_reply" data-node-context="Agent Loop" data-node-card="">
-          <title>Preparar chamada · agents/loop.py · _next_reply · Agent Loop</title>
+        <g id="node-prepare" data-node-id="prepare" data-node-label="Gerar plano JSON" tabindex="0" role="button" aria-label="Focar Gerar plano JSON, llm/planner.py · PlannerReply, Agent Loop" aria-pressed="false" data-node-kind="backend" data-node-sublabel="llm/planner.py · PlannerReply" data-node-context="Agent Loop" data-node-card="">
+          <title>Gerar plano JSON · llm/planner.py · PlannerReply · Agent Loop</title>
           <rect x="48" y="93" width="205" height="52" rx="8" class="c-mask"/>
           <rect x="48" y="93" width="205" height="52" rx="8" class="c-backend" data-animate="node" style="--step:0" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(57 113) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="77" y="114.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="170">Preparar chamada</text>
-          <text data-detail="context" x="77" y="131" class="t-muted" font-size="8" text-anchor="start" data-card-width="170">agents/loop.py · _next_reply</text>
+          <text data-node-label="" data-detail-anchor="" x="77" y="114.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="170">Gerar plano JSON</text>
+          <text data-detail="context" x="77" y="131" class="t-muted" font-size="8" text-anchor="start" data-card-width="170">llm/planner.py · PlannerReply</text>
         </g>
 
-        <g id="node-usage" data-node-id="usage" data-node-label="Orçamento e uso" tabindex="0" role="button" aria-label="Focar Orçamento e uso, llm/budget.py, Agent Loop" aria-pressed="false" data-node-kind="security" data-node-sublabel="llm/budget.py" data-node-context="Agent Loop" data-node-card="">
-          <title>Orçamento e uso · llm/budget.py · Agent Loop</title>
+        <g id="node-usage" data-node-id="usage" data-node-label="Medir e registrar plano" tabindex="0" role="button" aria-label="Focar Medir e registrar plano, llm/budget.py · _before_tools, Agent Loop" aria-pressed="false" data-node-kind="security" data-node-sublabel="llm/budget.py · _before_tools" data-node-context="Agent Loop" data-node-card="">
+          <title>Medir e registrar plano · llm/budget.py · _before_tools · Agent Loop</title>
           <rect x="285" y="93" width="205" height="52" rx="8" class="c-mask"/>
           <rect x="285" y="93" width="205" height="52" rx="8" class="c-security" data-animate="node" style="--step:1" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(294 113) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
             <path d="m5.8 8 1.5 1.5 3-3"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="314" y="114.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="170">Orçamento e uso</text>
-          <text data-detail="context" x="314" y="131" class="t-muted" font-size="8" text-anchor="start" data-card-width="170">llm/budget.py</text>
+          <text data-node-label="" data-detail-anchor="" x="314" y="114.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="170">Medir e registrar plano</text>
+          <text data-detail="context" x="314" y="131" class="t-muted" font-size="8" text-anchor="start" data-card-width="170">llm/budget.py · _before_tools</text>
         </g>
 
-        <g id="node-dispatch" data-node-id="dispatch" data-node-label="Validar e executar" tabindex="0" role="button" aria-label="Focar Validar e executar, agents/loop.py · _execute, Agent Loop" aria-pressed="false" data-node-kind="backend" data-node-sublabel="agents/loop.py · _execute" data-node-context="Agent Loop" data-node-card="">
-          <title>Validar e executar · agents/loop.py · _execute · Agent Loop</title>
+        <g id="node-dispatch" data-node-id="dispatch" data-node-label="Consultar e validar partidas" tabindex="0" role="button" aria-label="Focar Consultar e validar partidas, PlanningLoop · _execute, Agent Loop" aria-pressed="false" data-node-kind="backend" data-node-sublabel="PlanningLoop · _execute" data-node-context="Agent Loop" data-node-card="">
+          <title>Consultar e validar partidas · PlanningLoop · _execute · Agent Loop</title>
           <rect x="522" y="93" width="205" height="52" rx="8" class="c-mask"/>
           <rect x="522" y="93" width="205" height="52" rx="8" class="c-backend" data-animate="node" style="--step:2" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(531 113) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+          <g data-sigil-anchor="" data-detail-anchor=""><g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(531 104.5) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="551" y="114.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="170">Validar e executar</text>
-          <text data-detail="context" x="551" y="131" class="t-muted" font-size="8" text-anchor="start" data-card-width="170">agents/loop.py · _execute</text>
+          </g></g>
+          <text data-node-label="" data-detail-anchor="" x="551" y="114.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="170" textLength="170" lengthAdjust="spacingAndGlyphs">Consultar e validar partidas</text>
+          <text data-detail="context" x="528" y="131" class="t-muted" font-size="8" text-anchor="start" data-card-width="193">PlanningLoop · _execute</text>
         </g>
 
-        <g id="node-next" data-node-id="next" data-node-label="Registrar e reavaliar" tabindex="0" role="button" aria-label="Focar Registrar e reavaliar, agents/loop.py · run, Agent Loop" aria-pressed="false" data-node-kind="backend" data-node-sublabel="agents/loop.py · run" data-node-context="Agent Loop" data-node-card="">
-          <title>Registrar e reavaliar · agents/loop.py · run · Agent Loop</title>
+        <g id="node-next" data-node-id="next" data-node-label="Registrar e finalizar" tabindex="0" role="button" aria-label="Focar Registrar e finalizar, AgentLoop · finalizar, Agent Loop" aria-pressed="false" data-node-kind="backend" data-node-sublabel="AgentLoop · finalizar" data-node-context="Agent Loop" data-node-card="">
+          <title>Registrar e finalizar · AgentLoop · finalizar · Agent Loop</title>
           <rect x="759" y="93" width="205" height="52" rx="8" class="c-mask"/>
-          <rect x="759" y="93" width="205" height="52" rx="8" class="c-backend" data-animate="node" style="--step:3" stroke-width="1.5"/>
+          <rect x="759" y="93" width="205" height="52" rx="8" class="c-backend" data-animate="node" style="--step:4" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(768 113) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="788" y="114.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="170">Registrar e reavaliar</text>
-          <text data-detail="context" x="788" y="131" class="t-muted" font-size="8" text-anchor="start" data-card-width="170">agents/loop.py · run</text>
+          <text data-node-label="" data-detail-anchor="" x="788" y="114.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="170">Registrar e finalizar</text>
+          <text data-detail="context" x="788" y="131" class="t-muted" font-size="8" text-anchor="start" data-card-width="170">AgentLoop · finalizar</text>
         </g>
 
         <g id="node-stop" data-node-id="stop" data-node-label="Encerrar com motivo" tabindex="0" role="button" aria-label="Focar Encerrar com motivo, agents/state.py · StopReason, Aprovação e parada" aria-pressed="false" data-node-kind="security" data-node-sublabel="agents/state.py · StopReason" data-node-context="Aprovação e parada" data-node-card="">
           <title>Encerrar com motivo · agents/state.py · StopReason · Aprovação e parada</title>
           <rect x="285" y="217" width="205" height="52" rx="8" class="c-mask"/>
-          <rect x="285" y="217" width="205" height="52" rx="8" class="c-security" data-animate="node" style="--step:8" stroke-width="1.5"/>
+          <rect x="285" y="217" width="205" height="52" rx="8" class="c-security" data-animate="node" style="--step:9" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(294 237) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
             <path d="m5.8 8 1.5 1.5 3-3"/>
@@ -7701,7 +7701,7 @@ Licensed under the SIL Open Font License, Version 1.1 (full text above).
         <g id="node-approval" data-node-id="approval" data-node-label="Pausa para aprovação" tabindex="0" role="button" aria-label="Focar Pausa para aprovação, agents/loop.py · resolve_approval, Aprovação e parada" aria-pressed="false" data-node-kind="security" data-node-sublabel="agents/loop.py · resolve_approval" data-node-context="Aprovação e parada" data-node-card="">
           <title>Pausa para aprovação · agents/loop.py · resolve_approval · Aprovação e parada</title>
           <rect x="522" y="217" width="205" height="52" rx="8" class="c-mask"/>
-          <rect x="522" y="217" width="205" height="52" rx="8" class="c-security" data-animate="node" style="--step:9" stroke-width="1.5"/>
+          <rect x="522" y="217" width="205" height="52" rx="8" class="c-security" data-animate="node" style="--step:3" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(531 237) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
             <path d="m5.8 8 1.5 1.5 3-3"/>
@@ -7946,10 +7946,11 @@ Licensed under the SIL Open Font License, Version 1.1 (full text above).
       <div class="card">
         <div class="card-header">
           <div class="card-dot emerald"></div>
-          <h3>Resultado da iteração</h3>
+          <h3>Evidência da execução</h3>
         </div>
         <ul>
-          <li>O laço volta a preparar uma decisão quando há continuidade. A parada explícita exige o resultado esperado.</li>
+          <li>Cada ferramenta corresponde à primeira etapa pendente. Falhas preservam essa posição.</li>
+          <li>O registro aprovado mantém valor, histórico e justificativa. A ferramenta finalizar confirma o resultado.</li>
         </ul>
       </div>
     </div>

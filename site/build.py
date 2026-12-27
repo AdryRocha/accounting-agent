@@ -8,13 +8,17 @@ import re
 SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent
 REPOSITORY = "https://github.com/AdryRocha/accounting-agent"
-PUBLISHED_TREE = REPOSITORY + "/tree/v0.3.0"
-PUBLISHED_FILES = REPOSITORY + "/blob/v0.3.0"
+PUBLISHED_TREE = REPOSITORY + "/tree/v0.4.0"
+PUBLISHED_FILES = REPOSITORY + "/blob/v0.4.0"
 ADRS = (
     "0001-decimal.md", "0002-function-calling.md", "0003-supervisao.md",
     "0004-orcamento.md", "0005-estorno.md", "0006-offline.md",
+    "0007-planejamento-registrado.md",
 )
-GATES = ("G03-A.md", "GDOC.1.md", "GDOC.2.md")
+GATES = (
+    "G03-A.md", "GDOC.1.md", "GDOC.2.md", "G04.1.md", "G04.5.md",
+    "G04.5-comparativo.md", "G04.5-B2-C2.md", "G04.6.md",
+)
 ARCHIFY_FILES = (
     "arquitetura.html", "agent-loop.html", "archify-apache.txt", "archify-mit.txt",
     "archify-notice.txt", "third-party-notices.txt",
@@ -22,6 +26,7 @@ ARCHIFY_FILES = (
 RECORDS = {
     **{Path(name).with_suffix(".html").name: ROOT / "docs/adr" / name for name in ADRS},
     **{Path(name).with_suffix(".html").name: ROOT / "docs/gates" / name for name in GATES},
+    "arquitetura.html": ROOT / "docs/arquitetura.md",
 }
 PUBLIC_FILES = frozenset({
     "index.html", "style.css", "portal.js", ".nojekyll",
@@ -68,7 +73,7 @@ def build_outline() -> str:
 
 
 def build_adrs() -> str:
-    """Inclui apenas os títulos e decisões revisados dos seis ADRs."""
+    """Inclui apenas os títulos e decisões dos ADRs selecionados."""
     cards = []
     for filename in ADRS:
         source = (ROOT / "docs/adr" / filename).read_text(encoding="utf-8")

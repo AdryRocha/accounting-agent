@@ -1,8 +1,10 @@
 """Agent Loop determinístico sobre decisões injetadas, sem acesso à API."""
 
 from collections.abc import Callable, Mapping
+from typing import Protocol, TypeVar
 from uuid import uuid4
 
+from langchain_core.messages import AIMessage
 from pydantic import ValidationError
 
 from accounting_agent.agents.state import (
@@ -20,6 +22,7 @@ from accounting_agent.llm.tool_calling import ToolModelReply, ToolTurn, tool_res
 from accounting_agent.schemas import (
     AgentDecision,
     ClarifyDecision,
+    FinalizeDecision,
     LookupDecision,
     ProposalDecision,
 )
@@ -30,6 +33,16 @@ from accounting_agent.tools.registry import AcademicReversalDecision, BalanceDec
 DecisionReply = AgentDecision | StructuredResult[AgentDecision] | Mapping[str, object]
 Decider = Callable[[DecisionContext], DecisionReply]
 DecisionPreparer = Callable[[DecisionContext], PreparedCall[ModelReply[AgentDecision] | ToolModelReply]]
+
+
+class MeteredReply(Protocol):
+    """Resposta bruta com metadados de consumo, antes de interpretar o conteúdo."""
+
+    @property
+    def raw(self) -> AIMessage: ...
+
+
+Reply = TypeVar("Reply", bound=MeteredReply)
 
 # O cenário em memória comporta um único lançamento original por execução.
 _ORIGINAL_ENTRY_NUMBER = 1
@@ -96,6 +109,8 @@ class AgentLoop:
         if state.budget_usage is not None and state.budget_usage.policy != self._budget_policy:
             raise ValueError("Preserve a política de orçamento da execução ao retomá-la.")
         state.status = AgentStatus.RUNNING
+        if not self._before_tools(state):
+            return state
         previous_key = None
         repetition_count = 0
         while state.iterations < self._policy.max_iterations:
@@ -128,6 +143,8 @@ class AgentLoop:
                     serialized = validated.model_dump_json()
                     decision = validated.decision
                 key = _action_key(decision)
+                if turn is not None and self._records_native_decision(state):
+                    serialized = decision.model_dump_json()
                 observation, progressed = self._execute(state, decision, native=turn is not None)
                 if call_id is not None:
                     if state.status == AgentStatus.PAUSED:
@@ -184,16 +201,31 @@ class AgentLoop:
         completed = {getattr(message, "tool_call_id", None) for message in state.tool_messages}
         return any(call_id in completed for call_id, _ in turn.calls)
 
+    def _before_tools(self, state: AgentState) -> bool:
+        return True
+
+    def _records_native_decision(self, state: AgentState) -> bool:
+        return False
+
     def _next_reply(self, state: AgentState) -> DecisionReply | ToolTurn | None:
         if self._prepare_decision is None:
             state.iterations += 1
             assert self._decider is not None
             return self._decider(state.context())
 
+        response = self._metered_invoke(
+            state, lambda: self._prepare_decision(state.context(next_iteration=True)),
+        )
+        return response.parse() if response is not None else None
+
+    def _metered_invoke(
+        self, state: AgentState, prepare: Callable[[], PreparedCall[Reply]],
+    ) -> Reply | None:
+        """Aplica a mesma política de admissão e medição em cada chamada ao modelo."""
         usage = state.budget_usage
         assert usage is not None
         try:
-            call = self._prepare_decision(state.context(next_iteration=True))
+            call = prepare()
             permitted = usage.permits(call)
         except Exception as error:
             # A preparação é local. Erros aqui não contam como tentativas de envio.
@@ -228,7 +260,7 @@ class AgentLoop:
             self._record(state, "Limite de orçamento atingido após a chamada.")
             self._stop(state, StopReason.BUDGET_LIMIT)
             return None
-        return response.parse()
+        return response
 
     def resolve_approval(self, state: AgentState, request_id: str, *, approved: bool) -> bool:
         """Consome apenas a decisão humana vinculada à solicitação pendente."""
@@ -345,6 +377,8 @@ class AgentLoop:
             self._stop(state, StopReason.CLARIFICATION_NEEDED)
             return decision.arguments.question, False
 
+        if not isinstance(decision, FinalizeDecision):
+            raise accounting.AccountingToolError("Ação indisponível neste fluxo.")
         accounting.confirm_completion(state.registered_entry)
         if native and state.expects_reversal and state.registered_reversal is None:
             raise accounting.AccountingToolError("O estorno requerido ainda não foi registrado.")

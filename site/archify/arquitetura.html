@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="dark light">
   <meta name="generator" content="archify 3.4.0">
   <meta name="archify-reader-contract" content="declared-wide-v1">
-  <title>Diagrama AccountingAgent · arquitetura</title>
+  <title>Diagrama AccountingAgent · arquitetura do Ciclo 1</title>
   <script>
     // Resolve the theme before first paint so light-preference users don't
     // see a dark flash. The toolbar script below re-applies with UI state.
@@ -7551,7 +7551,7 @@ Licensed under the SIL Open Font License, Version 1.1 (full text above).
            data-preset-badge-blueprint="PLANTA / REV 01"
            data-preset-badge-editorial="EDITORIAL / NOTA DE CAMPO">
         <div class="pulse-dot"></div>
-        <h1>AccountingAgent · arquitetura</h1>
+        <h1>AccountingAgent · arquitetura do Ciclo 1</h1>
       </div>
     </div>
 
@@ -7562,8 +7562,8 @@ Licensed under the SIL Open Font License, Version 1.1 (full text above).
     <!-- Main Diagram -->
     <div class="diagram-container" data-detail-level="read"
          data-preset-badge-editorial-plate="ARCHIFY / PRANCHA 04">
-      <svg viewBox="0 0 1024 324" role="img" lang="pt-BR" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="standard" data-quality-gates="advisory" data-node-ui="" data-reader-fit="intrinsic-height" data-reader-min-text="10" data-reader-primary-text="14">
-        <title id="archify-diagram-title">AccountingAgent · arquitetura</title>
+      <svg viewBox="0 0 1071 324" role="img" lang="pt-BR" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="standard" data-quality-gates="advisory" data-node-ui="" data-reader-fit="intrinsic-height" data-reader-min-text="10" data-reader-primary-text="14">
+        <title id="archify-diagram-title">AccountingAgent · arquitetura do Ciclo 1</title>
         <desc id="archify-diagram-description">Um diagrama de arquitetura gerado pelo Archify.</desc>
         <!-- Definitions -->
         <defs>
@@ -7626,116 +7626,116 @@ Licensed under the SIL Open Font License, Version 1.1 (full text above).
 
         <!-- Connection paths (before components for correct z-order) -->
         <g data-graph-role="automatic-crossover" style="--step:0">
-          <path data-graph-role="automatic-crossover-underlay" d="M 275 63 L 394.6 63" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="facts" data-edge-to="loop" data-edge-label="Fatos confirmados" data-edge-key="0" data-edge-id="intake" data-composition-points="275,63;394.6,63" data-composition-crossover="halo" data-composition-independent="true" d="M 275 63 L 394.6 63" class="a-default" data-animate="edge" style="--step:0" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 294.00000000000006 63 L 423.20000000000005 63" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="facts" data-edge-to="loop" data-edge-label="Entrada da operação" data-edge-key="0" data-edge-id="intake" data-composition-points="294.00000000000006,63;423.20000000000005,63" data-composition-crossover="halo" data-composition-independent="true" d="M 294.00000000000006 63 L 423.20000000000005 63" class="a-default" data-animate="edge" style="--step:0" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:1">
-          <path data-graph-role="automatic-crossover-underlay" d="M 604.6 84 L 641.1 84 Q 653.1 84 653.1 96 L 653.1 196" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="loop" data-edge-to="adapter" data-edge-label="Prepara decisão" data-edge-key="1" data-edge-id="prepare" data-composition-points="604.6,84;653.1,84;653.1,196" data-composition-crossover="halo" data-composition-independent="true" d="M 604.6 84 L 641.1 84 Q 653.1 84 653.1 96 L 653.1 196" class="a-default" data-animate="edge" style="--step:1" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 652.2 84 L 673.2 84 Q 685.2 84 685.2 96 L 685.2 196" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="loop" data-edge-to="adapter" data-edge-label="Planeja e executa" data-edge-key="1" data-edge-id="prepare" data-composition-points="652.2,84;685.2,84;685.2,196" data-composition-crossover="halo" data-composition-independent="true" d="M 652.2 84 L 673.2 84 Q 685.2 84 685.2 96 L 685.2 196" class="a-default" data-animate="edge" style="--step:1" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:2">
-          <path data-graph-role="automatic-crossover-underlay" d="M 499.6 100 L 499.6 196" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="loop" data-edge-to="budget" data-edge-label="Verifica e observa uso" data-edge-key="2" data-edge-id="cost" data-composition-points="499.6,100;499.6,196" data-composition-crossover="halo" data-composition-independent="true" d="M 499.6 100 L 499.6 196" class="a-default" data-animate="edge" style="--step:2" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 537.7 100 L 537.7 196" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="loop" data-edge-to="budget" data-edge-label="Verifica e observa uso" data-edge-key="2" data-edge-id="cost" data-composition-points="537.7,100;537.7,196" data-composition-crossover="halo" data-composition-independent="true" d="M 537.7 100 L 537.7 196" class="a-default" data-animate="edge" style="--step:2" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:3">
-          <path data-graph-role="automatic-crossover-underlay" d="M 394.6 84 L 358.1 84 Q 346.1 84 346.1 96 L 346.1 196" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="loop" data-edge-to="tools" data-edge-label="Despacha decisão válida" data-edge-key="3" data-edge-id="dispatch" data-composition-points="394.6,84;346.1,84;346.1,196" data-composition-crossover="halo" data-composition-independent="true" d="M 394.6 84 L 358.1 84 Q 346.1 84 346.1 96 L 346.1 196" class="a-default" data-animate="edge" style="--step:3" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 423.20000000000005 84 L 390.20000000000005 84 Q 378.20000000000005 84 378.20000000000005 96 L 378.20000000000005 196" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="loop" data-edge-to="tools" data-edge-label="Despacha decisão válida" data-edge-key="3" data-edge-id="dispatch" data-composition-points="423.20000000000005,84;378.20000000000005,84;378.20000000000005,196" data-composition-crossover="halo" data-composition-independent="true" d="M 423.20000000000005 84 L 390.20000000000005 84 Q 378.20000000000005 84 378.20000000000005 96 L 378.20000000000005 196" class="a-default" data-animate="edge" style="--step:3" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:4">
-          <path data-graph-role="automatic-crossover-underlay" d="M 604.6 63 L 767.4000000000001 63" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="loop" data-edge-to="human" data-edge-label="Solicita decisão vinculada" data-edge-key="4" data-edge-id="approval" data-composition-points="604.6,63;767.4000000000001,63" data-composition-crossover="halo" data-composition-independent="true" d="M 604.6 63 L 767.4000000000001 63" class="a-default" data-animate="edge" style="--step:4" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 652.2 63 L 815 63" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="loop" data-edge-to="human" data-edge-label="Solicita decisão vinculada" data-edge-key="4" data-edge-id="approval" data-composition-points="652.2,63;815,63" data-composition-crossover="halo" data-composition-independent="true" d="M 652.2 63 L 815 63" class="a-default" data-animate="edge" style="--step:4" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
         </g>
 
         <!-- Components -->
-        <g id="node-facts" data-node-id="facts" data-node-label="Operação fictícia" tabindex="0" role="button" aria-label="Focar Operação fictícia, tools/accounting.py · OperationFacts, Componente de arquitetura" aria-pressed="false" data-node-kind="external" data-node-sublabel="tools/accounting.py · OperationFacts" data-node-context="Componente de arquitetura" data-node-card="">
-          <title>Operação fictícia · tools/accounting.py · OperationFacts · Componente de arquitetura</title>
-          <rect x="40" y="40" width="235" height="60" rx="8" class="c-mask"/>
-          <rect x="40" y="40" width="235" height="60" rx="8" class="c-external" data-animate="node" style="--step:0" stroke-width="1.5"/>
-          <g data-sigil-anchor="" data-detail-anchor=""><g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(49 49) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+        <g id="node-facts" data-node-id="facts" data-node-label="Texto livre e premissa" tabindex="0" role="button" aria-label="Focar Texto livre e premissa, agents/planning_loop.py · PlanningState, Componente de arquitetura" aria-pressed="false" data-node-kind="external" data-node-sublabel="agents/planning_loop.py · PlanningState" data-node-context="Componente de arquitetura" data-node-card="">
+          <title>Texto livre e premissa · agents/planning_loop.py · PlanningState · Componente de arquitetura</title>
+          <rect x="40.00000000000006" y="40" width="254" height="60" rx="8" class="c-mask"/>
+          <rect x="40.00000000000006" y="40" width="254" height="60" rx="8" class="c-external" data-animate="node" style="--step:0" stroke-width="1.5"/>
+          <g data-sigil-anchor="" data-detail-anchor=""><g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(49.00000000000006 49) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g></g>
-          <text data-node-label="" data-detail-anchor="" x="69" y="59" class="t-primary" font-size="12" font-weight="600" text-anchor="start" data-card-width="200">Operação fictícia</text>
-          <text data-detail="context" x="46" y="82" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="223"><tspan x="46" dy="-6.5">tools/accounting.py · </tspan><tspan x="46" dy="13">OperationFacts</tspan></text>
+          <text data-node-label="" data-detail-anchor="" x="69.00000000000006" y="59" class="t-primary" font-size="14" font-weight="600" text-anchor="start" data-card-width="219">Texto livre e premissa</text>
+          <text data-detail="context" x="46.00000000000006" y="82" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="242"><tspan x="46.00000000000006" dy="-6.5">agents/planning_loop.py · </tspan><tspan x="46.00000000000006" dy="13">PlanningState</tspan></text>
         </g>
 
-        <g id="node-loop" data-node-id="loop" data-node-label="Agent Loop" tabindex="0" role="button" aria-label="Focar Agent Loop, agents/loop.py · agents/state.py, Componente de arquitetura" aria-pressed="false" data-node-kind="backend" data-node-sublabel="agents/loop.py · agents/state.py" data-node-context="Componente de arquitetura" data-node-card="">
-          <title>Agent Loop · agents/loop.py · agents/state.py · Componente de arquitetura</title>
-          <rect x="394.6" y="40" width="210" height="60" rx="8" class="c-mask"/>
-          <rect x="394.6" y="40" width="210" height="60" rx="8" class="c-backend" data-animate="node" style="--step:1" stroke-width="1.5"/>
-          <g data-sigil-anchor="" data-detail-anchor=""><g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(403.6 49) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+        <g id="node-loop" data-node-id="loop" data-node-label="PlanningLoop" tabindex="0" role="button" aria-label="Focar PlanningLoop, agents/planning_loop.py · AgentLoop, Componente de arquitetura" aria-pressed="false" data-node-kind="backend" data-node-sublabel="agents/planning_loop.py · AgentLoop" data-node-context="Componente de arquitetura" data-node-card="">
+          <title>PlanningLoop · agents/planning_loop.py · AgentLoop · Componente de arquitetura</title>
+          <rect x="423.20000000000005" y="40" width="229" height="60" rx="8" class="c-mask"/>
+          <rect x="423.20000000000005" y="40" width="229" height="60" rx="8" class="c-backend" data-animate="node" style="--step:1" stroke-width="1.5"/>
+          <g data-sigil-anchor="" data-detail-anchor=""><g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(432.20000000000005 49) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g></g>
-          <text data-node-label="" data-detail-anchor="" x="423.6" y="59" class="t-primary" font-size="14" font-weight="600" text-anchor="start" data-card-width="175">Agent Loop</text>
-          <text data-detail="context" x="400.6" y="82" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="198"><tspan x="400.6" dy="-6.5">agents/loop.py · </tspan><tspan x="400.6" dy="13">agents/state.py</tspan></text>
+          <text data-node-label="" data-detail-anchor="" x="452.20000000000005" y="59" class="t-primary" font-size="14" font-weight="600" text-anchor="start" data-card-width="194">PlanningLoop</text>
+          <text data-detail="context" x="429.20000000000005" y="82" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="217"><tspan x="429.20000000000005" dy="-6.5">agents/planning_loop.py · </tspan><tspan x="429.20000000000005" dy="13">AgentLoop</tspan></text>
         </g>
 
-        <g id="node-adapter" data-node-id="adapter" data-node-label="Adaptadores LLM" tabindex="0" role="button" aria-label="Focar Adaptadores LLM, llm/tool_calling.py · llm/structured.py, Componente de arquitetura" aria-pressed="false" data-node-kind="backend" data-node-sublabel="llm/tool_calling.py · llm/structured.py" data-node-context="Componente de arquitetura" data-node-card="">
-          <title>Adaptadores LLM · llm/tool_calling.py · llm/structured.py · Componente de arquitetura</title>
-          <rect x="637.1" y="196" width="254" height="60" rx="8" class="c-mask"/>
-          <rect x="637.1" y="196" width="254" height="60" rx="8" class="c-backend" data-animate="node" style="--step:2" stroke-width="1.5"/>
-          <g data-sigil-anchor="" data-detail-anchor=""><g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(646.1 205) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+        <g id="node-adapter" data-node-id="adapter" data-node-label="Planner e Executor" tabindex="0" role="button" aria-label="Focar Planner e Executor, llm/planner.py · llm/tool_calling.py, Componente de arquitetura" aria-pressed="false" data-node-kind="backend" data-node-sublabel="llm/planner.py · llm/tool_calling.py" data-node-context="Componente de arquitetura" data-node-card="">
+          <title>Planner e Executor · llm/planner.py · llm/tool_calling.py · Componente de arquitetura</title>
+          <rect x="669.2" y="196" width="235" height="60" rx="8" class="c-mask"/>
+          <rect x="669.2" y="196" width="235" height="60" rx="8" class="c-backend" data-animate="node" style="--step:2" stroke-width="1.5"/>
+          <g data-sigil-anchor="" data-detail-anchor=""><g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(678.2 205) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g></g>
-          <text data-node-label="" data-detail-anchor="" x="666.1" y="215" class="t-primary" font-size="14" font-weight="600" text-anchor="start" data-card-width="219">Adaptadores LLM</text>
-          <text data-detail="context" x="643.1" y="238" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="242"><tspan x="643.1" dy="-6.5">llm/tool_calling.py · </tspan><tspan x="643.1" dy="13">llm/structured.py</tspan></text>
+          <text data-node-label="" data-detail-anchor="" x="698.2" y="215" class="t-primary" font-size="14" font-weight="600" text-anchor="start" data-card-width="200">Planner e Executor</text>
+          <text data-detail="context" x="675.2" y="238" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="223"><tspan x="675.2" dy="-6.5">llm/planner.py · </tspan><tspan x="675.2" dy="13">llm/tool_calling.py</tspan></text>
         </g>
 
         <g id="node-budget" data-node-id="budget" data-node-label="Orçamento" tabindex="0" role="button" aria-label="Focar Orçamento, llm/budget.py · BudgetUsage, Componente de arquitetura" aria-pressed="false" data-node-kind="security" data-node-sublabel="llm/budget.py · BudgetUsage" data-node-context="Componente de arquitetura" data-node-card="">
           <title>Orçamento · llm/budget.py · BudgetUsage · Componente de arquitetura</title>
-          <rect x="410.1" y="196" width="179" height="60" rx="8" class="c-mask"/>
-          <rect x="410.1" y="196" width="179" height="60" rx="8" class="c-security" data-animate="node" style="--step:3" stroke-width="1.5"/>
-          <g data-sigil-anchor="" data-detail-anchor=""><g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(419.1 205) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+          <rect x="442.20000000000005" y="196" width="179" height="60" rx="8" class="c-mask"/>
+          <rect x="442.20000000000005" y="196" width="179" height="60" rx="8" class="c-security" data-animate="node" style="--step:3" stroke-width="1.5"/>
+          <g data-sigil-anchor="" data-detail-anchor=""><g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(451.20000000000005 205) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
             <path d="m5.8 8 1.5 1.5 3-3"/>
           </g></g>
-          <text data-node-label="" data-detail-anchor="" x="439.1" y="215" class="t-primary" font-size="12" font-weight="600" text-anchor="start" data-card-width="144">Orçamento</text>
-          <text data-detail="context" x="416.1" y="238" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="167"><tspan x="416.1" dy="-6.5">llm/budget.py · </tspan><tspan x="416.1" dy="13">BudgetUsage</tspan></text>
+          <text data-node-label="" data-detail-anchor="" x="471.20000000000005" y="215" class="t-primary" font-size="12" font-weight="600" text-anchor="start" data-card-width="144">Orçamento</text>
+          <text data-detail="context" x="448.20000000000005" y="238" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="167"><tspan x="448.20000000000005" dy="-6.5">llm/budget.py · </tspan><tspan x="448.20000000000005" dy="13">BudgetUsage</tspan></text>
         </g>
 
-        <g id="node-tools" data-node-id="tools" data-node-label="Ferramentas e regras" tabindex="0" role="button" aria-label="Focar Ferramentas e regras, tools/registry.py · tools/accounting.py, Componente de arquitetura" aria-pressed="false" data-node-kind="backend" data-node-sublabel="tools/registry.py · tools/accounting.py" data-node-context="Componente de arquitetura" data-node-card="">
-          <title>Ferramentas e regras · tools/registry.py · tools/accounting.py · Componente de arquitetura</title>
-          <rect x="108.10000000000002" y="196" width="254" height="60" rx="8" class="c-mask"/>
-          <rect x="108.10000000000002" y="196" width="254" height="60" rx="8" class="c-backend" data-animate="node" style="--step:4" stroke-width="1.5"/>
-          <g data-sigil-anchor="" data-detail-anchor=""><g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(117.10000000000002 205) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+        <g id="node-tools" data-node-id="tools" data-node-label="Ferramentas e regras" tabindex="0" role="button" aria-label="Focar Ferramentas e regras, chart_of_accounts.py · planning.py, Componente de arquitetura" aria-pressed="false" data-node-kind="backend" data-node-sublabel="chart_of_accounts.py · planning.py" data-node-context="Componente de arquitetura" data-node-card="">
+          <title>Ferramentas e regras · chart_of_accounts.py · planning.py · Componente de arquitetura</title>
+          <rect x="171.20000000000005" y="196" width="223" height="60" rx="8" class="c-mask"/>
+          <rect x="171.20000000000005" y="196" width="223" height="60" rx="8" class="c-backend" data-animate="node" style="--step:4" stroke-width="1.5"/>
+          <g data-sigil-anchor="" data-detail-anchor=""><g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(180.20000000000005 205) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g></g>
-          <text data-node-label="" data-detail-anchor="" x="137.10000000000002" y="215" class="t-primary" font-size="14" font-weight="600" text-anchor="start" data-card-width="219">Ferramentas e regras</text>
-          <text data-detail="context" x="114.10000000000002" y="238" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="242"><tspan x="114.10000000000002" dy="-6.5">tools/registry.py · </tspan><tspan x="114.10000000000002" dy="13">tools/accounting.py</tspan></text>
+          <text data-node-label="" data-detail-anchor="" x="200.20000000000005" y="215" class="t-primary" font-size="14" font-weight="600" text-anchor="start" data-card-width="188">Ferramentas e regras</text>
+          <text data-detail="context" x="177.20000000000005" y="238" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="211"><tspan x="177.20000000000005" dy="-6.5">chart_of_accounts.py · </tspan><tspan x="177.20000000000005" dy="13">planning.py</tspan></text>
         </g>
 
         <g id="node-human" data-node-id="human" data-node-label="Supervisão" tabindex="0" role="button" aria-label="Focar Supervisão, agents/loop.py · resolve_approval, Componente de arquitetura" aria-pressed="false" data-node-kind="external" data-node-sublabel="agents/loop.py · resolve_approval" data-node-context="Componente de arquitetura" data-node-card="">
           <title>Supervisão · agents/loop.py · resolve_approval · Componente de arquitetura</title>
-          <rect x="767.4000000000001" y="40" width="216" height="60" rx="8" class="c-mask"/>
-          <rect x="767.4000000000001" y="40" width="216" height="60" rx="8" class="c-external" data-animate="node" style="--step:5" stroke-width="1.5"/>
-          <g data-sigil-anchor="" data-detail-anchor=""><g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(776.4000000000001 49) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+          <rect x="815" y="40" width="216" height="60" rx="8" class="c-mask"/>
+          <rect x="815" y="40" width="216" height="60" rx="8" class="c-external" data-animate="node" style="--step:5" stroke-width="1.5"/>
+          <g data-sigil-anchor="" data-detail-anchor=""><g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(824 49) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g></g>
-          <text data-node-label="" data-detail-anchor="" x="796.4000000000001" y="59" class="t-primary" font-size="12" font-weight="600" text-anchor="start" data-card-width="181">Supervisão</text>
-          <text data-detail="context" x="773.4000000000001" y="82" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="204"><tspan x="773.4000000000001" dy="-6.5">agents/loop.py · </tspan><tspan x="773.4000000000001" dy="13">resolve_approval</tspan></text>
+          <text data-node-label="" data-detail-anchor="" x="844" y="59" class="t-primary" font-size="12" font-weight="600" text-anchor="start" data-card-width="181">Supervisão</text>
+          <text data-detail="context" x="821" y="82" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="204"><tspan x="821" dy="-6.5">agents/loop.py · </tspan><tspan x="821" dy="13">resolve_approval</tspan></text>
         </g>
 
         <!-- Connection labels -->
-        <g data-detail="context" data-edge-from="facts" data-edge-to="loop" data-edge-label="Fatos confirmados" data-edge-key="0" data-edge-id="intake">
-          <rect x="289" y="43" width="91.6" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="334.8" y="53" class="t-edge-default" font-size="10" font-weight="500" textLength="87.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">Fatos confirmados</text>
+        <g data-detail="context" data-edge-from="facts" data-edge-to="loop" data-edge-label="Entrada da operação" data-edge-key="0" data-edge-id="intake">
+          <rect x="308" y="43" width="101.2" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="358.6" y="53" class="t-edge-default" font-size="8" text-anchor="middle">Entrada da operação</text>
         </g>
-        <g data-detail="context" data-edge-from="loop" data-edge-to="adapter" data-edge-label="Prepara decisão" data-edge-key="1" data-edge-id="prepare">
-          <rect x="570.2965811965814" y="110" width="82" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="611.2965811965814" y="120" class="t-edge-default" font-size="8" text-anchor="middle">Prepara decisão</text>
+        <g data-detail="context" data-edge-from="loop" data-edge-to="adapter" data-edge-label="Planeja e executa" data-edge-key="1" data-edge-id="prepare">
+          <rect x="592.4000000000001" y="116.5" width="91.6" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="638.2" y="126.5" class="t-edge-default" font-size="10" font-weight="500" textLength="87.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">Planeja e executa</text>
         </g>
         <g data-detail="context" data-edge-from="loop" data-edge-to="budget" data-edge-label="Verifica e observa uso" data-edge-key="2" data-edge-id="cost">
-          <rect x="500.62251655628825" y="141" width="115.6" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="558.4225165562882" y="151" class="t-edge-default" font-size="10" font-weight="500" textLength="111.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">Verifica e observa uso</text>
+          <rect x="421.0774834437078" y="141" width="115.6" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="478.87748344370783" y="151" class="t-edge-default" font-size="10" font-weight="500" textLength="111.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">Verifica e observa uso</text>
         </g>
         <g data-detail="context" data-edge-from="loop" data-edge-to="tools" data-edge-label="Despacha decisão válida" data-edge-key="3" data-edge-id="dispatch">
-          <rect x="346.95555555555603" y="110" width="120.39999999999999" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="407.155555555556" y="120" class="t-edge-default" font-size="8" text-anchor="middle">Despacha decisão válida</text>
+          <rect x="379.6410256410243" y="110.5" width="120.39999999999999" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="439.8410256410243" y="120.5" class="t-edge-default" font-size="8" text-anchor="middle">Despacha decisão válida</text>
         </g>
         <g data-detail="context" data-edge-from="loop" data-edge-to="human" data-edge-label="Solicita decisão vinculada" data-edge-key="4" data-edge-id="approval">
-          <rect x="618.6" y="43" width="134.8" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="686" y="53" class="t-edge-default" font-size="8" text-anchor="middle">Solicita decisão vinculada</text>
+          <rect x="666.2" y="43" width="134.8" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="733.6" y="53" class="t-edge-default" font-size="8" text-anchor="middle">Solicita decisão vinculada</text>
         </g>
 
         <!-- Boundary labels (foreground masks keep routes out of titles) -->
@@ -7977,7 +7977,8 @@ Licensed under the SIL Open Font License, Version 1.1 (full text above).
           <h3>Estado contábil em memória</h3>
         </div>
         <ul>
-          <li>O catálogo precede o despacho. As regras contábeis validam a proposta e preservam o original no estorno.</li>
+          <li>Planner e Executor usam o mesmo orçamento.</li>
+          <li>O histórico registra o plano antes do despacho. O catálogo oficial chega por ferramenta.</li>
         </ul>
       </div>
     </div>

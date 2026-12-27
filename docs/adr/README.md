@@ -10,3 +10,4 @@ Registros retrospectivos de decisões observáveis no código. O [template](temp
 | [0004](0004-orcamento.md) | Controlar orçamento antes e depois da chamada. |
 | [0005](0005-estorno.md) | Registrar estorno por contrapartida. |
 | [0006](0006-offline.md) | Replicar trajetórias com testes offline. |
+| [0007](0007-planejamento-registrado.md) | Registrar o plano antes do despacho operacional. |

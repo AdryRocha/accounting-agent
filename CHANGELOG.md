@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.4.0 — Publicada
+
+- Planner com saída JSON validada e registro do plano antes da primeira ferramenta. Executor via LangChain e Function Calling no Agent Loop compartilhado.
+- Catálogo do Ciclo 1 consultado por ferramenta, partidas validadas em Decimal, aprovação humana individual e finalização explícita.
+- 192 testes offline aprovados, com os 173 anteriores preservados. Nas cinco sessões reais, A, B2 e C2 concluíram. B1 e C1 pediram esclarecimento.
+- Portal e documentação atualizados com a matriz oficial do Ciclo 1 e as evidências sanitizadas. [G04.6](docs/gates/G04.6.md)
+
 ## Alterações posteriores à v0.3.0
 
 - [G03-A](docs/gates/G03-A.md) — Contrato acadêmico `estornar_lancamento`, retentativas tipadas de leitura, oito critérios acadêmicos atendidos e 173 testes offline aprovados.

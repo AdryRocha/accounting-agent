@@ -62,3 +62,26 @@ sequenceDiagram
 A validação da proposta é pré-requisito para o fluxo mostrado. A ferramenta verifica se as contas consultadas e o valor correspondem aos fatos e se o trecho apontado consta na descrição. A presença textual delimita a origem da evidência. Sua pertinência depende do cenário. Aplica-se um único lançamento original por execução. O estorno integral acrescenta uma contrapartida vinculada ao original e sempre exige aprovação humana. Ao finalizar, o loop confirma o lançamento e, quando o cenário exigir, o estorno.
 
 O caminho com orçamento prepara a chamada localmente, compara a projeção com a margem, contabiliza o consumo observado após a resposta e só então processa a decisão. Respostas inválidas podem gerar consumo. Na falta de métricas válidas, o loop conserva o subtotal conhecido e bloqueia novas chamadas. Limites de iteração, erros consecutivos e repetição sem progresso também podem encerrar a execução. [Critérios e evidências do G02](gates/G02.md)
+
+## Ciclo 1 · Planning & Execution
+
+```mermaid
+flowchart TD
+    A["Enunciado livre e premissa separada"] --> P["Planner JSON via LangChain"]
+    P --> B["Mede uso no orçamento compartilhado"]
+    B --> V{"Plano válido e informação suficiente?"}
+    V -->|Não| S["Encerra com motivo e histórico"]
+    V -->|Sim| R["Registra plano no histórico"]
+    R --> C["Function Calling · consulta o catálogo oficial"]
+    C --> D["Valida a etapa e as partidas em Decimal"]
+    D -->|Falha| S
+    D -->|Proposta válida| H{"Aprovação humana"}
+    H -->|Rejeitada| S
+    H -->|Aprovada| E["Registra um lançamento em memória"]
+    E --> F["Function Calling · finalizar"]
+    F --> T["Relatório com resultado, histórico e justificativa"]
+```
+
+O [Planner](../src/accounting_agent/llm/planner.py) emite um plano JSON ou uma pergunta. O [PlanningLoop](../src/accounting_agent/agents/planning_loop.py) reutiliza o Agent Loop e mede o consumo antes de interpretar cada retorno. O Executor habilita uma ferramenta por etapa. O catálogo oficial chega no resultado de `consultar_plano_de_contas`. A proposta aguarda aprovação depois da conferência de contas, evidência e igualdade entre débitos e créditos.
+
+Falhas recuperáveis podem manter a etapa pendente, conforme a política. Nas sessões reais registradas, a política interrompeu na primeira falha e limitou cada operação a seis iterações incluindo o Planner. Os artefatos [Archify](../site/README.md) e o diagrama Mermaid representam essa sequência. [Matriz e evidências](gates/G04.6.md)

@@ -25,6 +25,9 @@
 - [G03-A](gates/G03-A.md) — Contratos acadêmicos e regressão offline local.
 - [GDOC.1](gates/GDOC.1.md) — Evidências do incremento documental.
 - [GDOC.2](gates/GDOC.2.md) — Revisão do portal e preparação do GitHub Pages.
+- [G04.1–G04.4](gates/G04.1.md) — Especificação, implementação e regressão offline do Ciclo 1.
+- [G04.5](experimentos.md#ciclo-1--planning--execution) — Cinco sessões reais e respectivas evidências sanitizadas.
+- [G04.6](gates/G04.6.md) — Matriz dos requisitos oficiais e preparação da v0.4.0 candidata.
 - [Notas da Aula 3](curso/aula-03-notas-de-estudo.md) — Contratos, aprovação e estorno.
 - [Notas da Aula 2](curso/aula-02-notas-de-estudo.md) e [registro experimental](experimentos.md) — Sínteses, resultados informados e evidências locais.
 
