@@ -43,7 +43,7 @@ def run_offline() -> AgentState:
             "debit_code": "4.1.05", "credit_code": "1.1.01", "amount": "12.30",
             "evidence": "Despesa fictícia",
         }),
-        ("estorno", {"entry_id": state.operation_id, "reason": "Correção fictícia do exercício."}),
+        ("estornar_lancamento", {"numero_lancamento": 1, "motivo": "Correção fictícia do exercício."}),
         ("finalizar", {}),
     )
     budget = BudgetPolicy()

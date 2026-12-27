@@ -9,7 +9,7 @@ from accounting_agent.schemas import (
     ClarifyDecision, FinalizeDecision, LookupDecision, ProposalDecision, StrictModel,
 )
 from accounting_agent.tools.contracts import (
-    AskClarificationArguments, ConsultBalanceArguments, ConsultChartArguments,
+    AcademicReversalArguments, AskClarificationArguments, ConsultBalanceArguments, ConsultChartArguments,
     FinishArguments, RegisterEntryArguments, ReverseEntryArguments,
 )
 
@@ -28,7 +28,17 @@ class ReversalDecision(StrictModel):
     arguments: ReverseEntryArguments
 
 
-ToolDecision = LookupDecision | ProposalDecision | ClarifyDecision | FinalizeDecision | BalanceDecision | ReversalDecision
+class AcademicReversalDecision(StrictModel):
+    """Mantém os argumentos públicos até a resolução da referência no laço."""
+
+    action: Literal["estornar_lancamento"] = "estornar_lancamento"
+    arguments: AcademicReversalArguments
+
+
+ToolDecision = (
+    LookupDecision | ProposalDecision | ClarifyDecision | FinalizeDecision
+    | BalanceDecision | ReversalDecision | AcademicReversalDecision
+)
 
 
 @dataclass(frozen=True)
@@ -66,8 +76,8 @@ TOOLS: Mapping[str, ToolSpec] = MappingProxyType({
                  ConsultBalanceArguments, BalanceDecision, "consultar_saldo", "read"),
         ToolSpec("registrar_lancamento", "Propõe lançamento fictício sujeito à política de aprovação.",
                  RegisterEntryArguments, ProposalDecision, "propose_entry", "write"),
-        ToolSpec("estorno", "Solicita estorno integral de um original e exige aprovação humana.",
-                 ReverseEntryArguments, ReversalDecision, "estorno", "write"),
+        ToolSpec("estornar_lancamento", "Solicita estorno integral de um original e exige aprovação humana.",
+                 AcademicReversalArguments, AcademicReversalDecision, "estornar_lancamento", "write"),
         ToolSpec("pedir_esclarecimento", "Solicita a informação necessária para continuar.",
                  AskClarificationArguments, ClarifyDecision, "request_clarification", "control"),
         ToolSpec("finalizar", "Solicita o encerramento após o resultado requerido.",

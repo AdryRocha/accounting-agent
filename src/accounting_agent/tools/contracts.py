@@ -1,6 +1,6 @@
 """Contratos das ferramentas da Aula 3, independentes do provedor."""
 
-from pydantic import Field
+from pydantic import Field, field_validator
 
 from accounting_agent.schemas import (
     AccountCode,
@@ -40,6 +40,19 @@ class ReverseEntryArguments(StrictModel):
 
     entry_id: NonEmptyText = Field(description="Identificador do lançamento original atribuído pela aplicação.")
     reason: NonEmptyText = Field(description="Justificativa para solicitar o estorno integral do lançamento.")
+
+
+class AcademicReversalArguments(StrictModel):
+    """Contrato público para solicitar a contrapartida de um lançamento."""
+
+    numero_lancamento: int = Field(strict=True, gt=0, description="Número informado no resultado do registro.")
+    motivo: str = Field(strict=True, min_length=5, description="Justificativa com pelo menos cinco caracteres.")
+
+    @field_validator("motivo", mode="before")
+    @classmethod
+    def strip_reason(cls, value: object) -> object:
+        """Desconsidera espaços nas extremidades antes de validar o tamanho."""
+        return value.strip() if isinstance(value, str) else value
 
 
 class AskClarificationArguments(ClarificationArguments):

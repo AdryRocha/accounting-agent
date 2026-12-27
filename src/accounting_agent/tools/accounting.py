@@ -3,6 +3,7 @@
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from decimal import Decimal
+from time import sleep
 from typing import TypeVar
 
 from accounting_agent.chart_of_accounts import CHART_OF_ACCOUNTS, validate_account_code
@@ -26,10 +27,12 @@ ReadResult = TypeVar("ReadResult")
 
 def retry_safe_read(read: Callable[[], ReadResult]) -> ReadResult:
     """Repete uma consulta sem efeitos somente após falha transitória tipada."""
-    try:
-        return read()
-    except TemporaryReadError:
-        return read()
+    for delay in (0.05, 0.10):
+        try:
+            return read()
+        except TemporaryReadError:
+            sleep(delay)
+    return read()
 
 
 @dataclass(frozen=True)

@@ -24,11 +24,15 @@ from accounting_agent.schemas import (
     ProposalDecision,
 )
 from accounting_agent.tools import accounting
-from accounting_agent.tools.registry import BalanceDecision, ReversalDecision, ToolDecision
+from accounting_agent.tools.contracts import ReverseEntryArguments
+from accounting_agent.tools.registry import AcademicReversalDecision, BalanceDecision, ReversalDecision, ToolDecision
 
 DecisionReply = AgentDecision | StructuredResult[AgentDecision] | Mapping[str, object]
 Decider = Callable[[DecisionContext], DecisionReply]
 DecisionPreparer = Callable[[DecisionContext], PreparedCall[ModelReply[AgentDecision] | ToolModelReply]]
+
+# O cenário em memória comporta um único lançamento original por execução.
+_ORIGINAL_ENTRY_NUMBER = 1
 
 
 class RecoverableDecisionError(ValueError):
@@ -57,6 +61,8 @@ def _action_key(decision: ToolDecision) -> tuple:
         return decision.action, decision.arguments.account_code
     if isinstance(decision, ReversalDecision):
         return decision.action, decision.arguments.entry_id
+    if isinstance(decision, AcademicReversalDecision):
+        return decision.action, decision.arguments.numero_lancamento
     return (decision.action,)
 
 
@@ -253,7 +259,7 @@ class AgentLoop:
                 state.registered_reversal = request.proposal
                 result = f"Estorno fictício registrado. Identificador: {request.proposal.entry_id}."
             else:
-                result = self._register_entry(state, request.proposal)
+                result = self._register_entry(state, request.proposal, native=call_id is not None)
         except Exception as error:
             if call_id is not None:
                 state.tool_messages.append(tool_result(call_id, "falha_no_registro_aprovado", error=True))
@@ -272,11 +278,14 @@ class AgentLoop:
         return True
 
     @staticmethod
-    def _register_entry(state: AgentState, proposal: accounting.SimulatedEntry) -> str:
+    def _register_entry(state: AgentState, proposal: accounting.SimulatedEntry, *, native: bool) -> str:
         state.registered_entry = accounting.register_entry(proposal, state.registered_entry)
         # A identidade do lançamento pertence à execução, não ao modelo.
         state.registered_entry_id = state.operation_id
-        return f"Lançamento fictício registrado. Identificador: {state.registered_entry_id}."
+        result = f"Lançamento fictício registrado. Identificador: {state.registered_entry_id}."
+        if native:
+            result += f" Número do lançamento: {_ORIGINAL_ENTRY_NUMBER}."
+        return result
 
     @staticmethod
     def _pause(state: AgentState, proposal: accounting.SimulatedEntry | accounting.SimulatedReversal) -> None:
@@ -305,13 +314,21 @@ class AgentLoop:
             if self._policy.requires_approval(proposal.facts.amount):
                 self._pause(state, proposal)
                 return "Proposta aguardando aprovação humana.", True
-            result = self._register_entry(state, proposal)
+            result = self._register_entry(state, proposal, native=native)
             return (result if native else "Lançamento fictício registrado."), True
 
         if isinstance(decision, BalanceDecision):
             code = decision.arguments.account_code
             balance = accounting.retry_safe_read(lambda: accounting.lookup_balance(code, state.fictitious_balances))
             return f"Saldo fictício informado para {code}: {balance}.", False
+
+        if isinstance(decision, AcademicReversalDecision):
+            entry_id = state.registered_entry_id
+            if decision.arguments.numero_lancamento != _ORIGINAL_ENTRY_NUMBER or entry_id is None:
+                raise accounting.AccountingToolError("Lançamento original não encontrado.")
+            decision = ReversalDecision(arguments=ReverseEntryArguments(
+                entry_id=entry_id, reason=decision.arguments.motivo,
+            ))
 
         if isinstance(decision, ReversalDecision):
             args = decision.arguments

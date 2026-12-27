@@ -28,6 +28,9 @@ PROPOSE = ("registrar_lancamento", {
     "evidence": "Despesa fictícia",
 })
 FINALIZE = ("finalizar", {})
+UNKNOWN_TOOL = ("ferramenta_desconhecida", {})
+UNKNOWN_ACCOUNT = ("consultar_plano_de_contas", {"account_code": "9.9.99"})
+REVERSE = ("estornar_lancamento", {"numero_lancamento": 1, "motivo": "Correção fictícia"})
 
 
 @pytest.fixture(autouse=True)
@@ -45,13 +48,15 @@ def scripted(*steps, policy=None, budget=None, usage=USAGE, estimate=100):
     sent = []
 
     def prepare(context):
-        name, args = steps[context.iteration - 1]
+        step = steps[context.iteration - 1]
 
         def invoke():
             sent.append(context)
-            return ToolModelReply(AIMessage(content="", usage_metadata=usage, tool_calls=[
-                {"name": name, "args": args, "id": f"call_{context.iteration}"},
-            ]))
+            calls = []
+            if step is not None:
+                name, args = step
+                calls.append({"name": name, "args": args, "id": f"call_{context.iteration}"})
+            return ToolModelReply(AIMessage(content="", usage_metadata=usage, tool_calls=calls))
 
         return PreparedCall("gpt-6-luna", estimate, 80, invoke)
 
@@ -78,6 +83,73 @@ def test_offline_entry_point_and_transcript(capsys):
     assert reversal.facts.credit_code == original.facts.debit_code
     assert reversal.facts.amount == original.facts.amount
     assert "Saldo fictício" in outcomes(execution)[2].content
+    assert "Número do lançamento: 1." in outcomes(execution)[3].content
+
+
+def test_negative_money_is_correlated_without_dispatching_write(monkeypatch):
+    def forbidden(*args):
+        pytest.fail("Uma proposta negativa chegou à ferramenta de escrita.")
+
+    monkeypatch.setattr(accounting, "prepare_entry", forbidden)
+    negative = (PROPOSE[0], {**PROPOSE[1], "amount": "-1.00"})
+    loop, _ = scripted(*LOOKUPS, negative, policy=LoopPolicy(max_iterations=3))
+    execution = loop.run(state())
+    result = outcomes(execution)[-1]
+    assert (result.tool_call_id, result.status, result.content) == ("call_3", "error", "argumentos_invalidos")
+    assert execution.registered_entry is None and execution.pending_approval is None
+
+
+def test_unknown_tool_is_correlated_and_has_no_effect():
+    loop, _ = scripted(UNKNOWN_TOOL, policy=LoopPolicy(max_iterations=1))
+    execution = loop.run(state())
+    result = outcomes(execution)[0]
+    assert (result.tool_call_id, result.status, result.content) == ("call_1", "error", "ferramenta_inexistente")
+    assert not execution.consulted_accounts and execution.registered_entry is None
+
+
+def test_unknown_account_is_rejected_before_dispatch(monkeypatch):
+    def forbidden(*args):
+        pytest.fail("Uma conta inexistente chegou ao mecanismo de retentativa.")
+
+    monkeypatch.setattr(accounting, "retry_safe_read", forbidden)
+    loop, _ = scripted(UNKNOWN_ACCOUNT, policy=LoopPolicy(max_iterations=1))
+    execution = loop.run(state())
+    result = outcomes(execution)[0]
+    assert (result.tool_call_id, result.status, result.content) == ("call_1", "error", "argumentos_invalidos")
+    assert not execution.consulted_accounts
+
+
+def test_native_agent_recovers_after_error_and_finalizes():
+    policy = LoopPolicy(approval_mode=ApprovalMode.DIDACTIC)
+    loop, sent = scripted(UNKNOWN_TOOL, *LOOKUPS, PROPOSE, FINALIZE, policy=policy)
+    execution = loop.run(state())
+    assert [message.status for message in outcomes(execution)] == ["error", "success", "success", "success", "success"]
+    assert execution.consecutive_errors == 0
+    assert execution.stop_reason == StopReason.COMPLETED and execution.iterations == len(sent) == 5
+
+
+def test_native_agent_stops_after_two_consecutive_errors():
+    loop, sent = scripted(UNKNOWN_TOOL, UNKNOWN_ACCOUNT, LOOKUPS[0])
+    execution = loop.run(state())
+    assert execution.stop_reason == StopReason.REPEATED_ERRORS
+    assert execution.consecutive_errors == execution.iterations == len(sent) == 2
+    assert [message.status for message in outcomes(execution)] == ["error", "error"]
+
+
+def test_native_agent_stops_at_iteration_limit_despite_progress():
+    loop, sent = scripted(*LOOKUPS, PROPOSE, policy=LoopPolicy(max_iterations=2))
+    execution = loop.run(state())
+    assert execution.stop_reason == StopReason.ITERATION_LIMIT
+    assert execution.iterations == len(sent) == 2 and execution.consecutive_errors == 0
+    assert list(execution.consulted_accounts) == [FACTS.debit_code, FACTS.credit_code]
+    assert execution.registered_entry is None
+
+
+def test_native_agent_requires_explicit_finalization_after_registration():
+    loop, _ = scripted(*LOOKUPS, PROPOSE, None, FINALIZE)
+    execution = loop.run(state())
+    assert execution.history[3].observation == "chamada_ausente" and execution.history[3].error
+    assert execution.stop_reason == StopReason.COMPLETED and execution.iterations == 5
 
 
 def test_balance_requires_application_data_and_accepts_decimal_zero_and_negative():
@@ -93,35 +165,48 @@ def test_balance_requires_application_data_and_accepts_decimal_zero_and_negative
             assert result.status == "success" and str(value) in result.content
 
 
-def test_transient_read_is_retried_once_without_another_model_call(monkeypatch):
+def assert_transient_read_recovers(monkeypatch, failures, expected_waits):
     previous = accounting.lookup_account
     attempts = []
+    waits = []
 
     def temporary(code):
         attempts.append(code)
-        if len(attempts) == 1:
+        if len(attempts) <= failures:
             raise accounting.TemporaryReadError("detalhe privado")
         return previous(code)
 
     monkeypatch.setattr(accounting, "lookup_account", temporary)
+    monkeypatch.setattr(accounting, "sleep", waits.append)
     loop, sent = scripted(LOOKUPS[0], policy=LoopPolicy(max_iterations=1))
     execution = loop.run(state())
-    assert attempts == [FACTS.debit_code] * 2
+    assert attempts == [FACTS.debit_code] * (failures + 1)
+    assert waits == expected_waits
     assert len(sent) == execution.budget_usage.calls == 1
     assert outcomes(execution)[0].status == "success"
 
 
+def test_transient_read_is_retried_once_without_another_model_call(monkeypatch):
+    assert_transient_read_recovers(monkeypatch, failures=1, expected_waits=[0.05])
+
+
+def test_transient_read_recovers_on_third_attempt_without_another_model_call(monkeypatch):
+    assert_transient_read_recovers(monkeypatch, failures=2, expected_waits=[0.05, 0.10])
+
+
 def test_transient_read_exhaustion_is_correlated_and_sanitized(monkeypatch):
     attempts = []
+    waits = []
 
     def unavailable(code):
         attempts.append(code)
         raise accounting.TemporaryReadError("marcador privado")
 
     monkeypatch.setattr(accounting, "lookup_account", unavailable)
+    monkeypatch.setattr(accounting, "sleep", waits.append)
     loop, sent = scripted(LOOKUPS[0], policy=LoopPolicy(max_iterations=1))
     execution = loop.run(state())
-    assert len(attempts) == 2 and len(sent) == 1
+    assert len(attempts) == 3 and waits == [0.05, 0.10] and len(sent) == 1
     result = outcomes(execution)[0]
     assert result.status == "error" and result.content == "falha_temporaria_de_consulta"
 
@@ -147,7 +232,7 @@ def test_pending_approval_is_bound_to_the_call_and_consumed_once():
 @pytest.mark.parametrize("approved", [True, False])
 def test_reversal_requires_approval_even_in_didactic_mode_and_preserves_original(approved):
     execution = state(expects_reversal=True)
-    reverse = ("estorno", {"entry_id": execution.operation_id, "reason": "Correção fictícia"})
+    reverse = REVERSE
     loop, _ = scripted(*LOOKUPS, PROPOSE, reverse, reverse, FINALIZE)
     loop.run(execution)
     original = execution.registered_entry
@@ -169,12 +254,22 @@ def test_reversal_requires_approval_even_in_didactic_mode_and_preserves_original
 
 
 def test_reversal_without_original_and_finalization_without_required_reversal_are_rejected():
-    reverse = ("estorno", {"entry_id": "inexistente", "reason": "Correção fictícia"})
+    reverse = REVERSE
     loop, _ = scripted(reverse, *LOOKUPS, PROPOSE, FINALIZE, policy=LoopPolicy(max_iterations=5))
     execution = loop.run(state(expects_reversal=True))
     assert outcomes(execution)[0].status == outcomes(execution)[4].status == "error"
     assert execution.registered_entry and execution.registered_reversal is None
     assert execution.stop_reason == StopReason.ITERATION_LIMIT
+
+
+def test_reversal_rejects_unassigned_positive_number_before_approval():
+    reverse = (REVERSE[0], {**REVERSE[1], "numero_lancamento": 2})
+    loop, _ = scripted(*LOOKUPS, PROPOSE, reverse, FINALIZE)
+    execution = loop.run(state())
+    result = outcomes(execution)[3]
+    assert (result.tool_call_id, result.status, result.content) == ("call_4", "error", "acao_rejeitada")
+    assert execution.registered_entry is not None and execution.registered_reversal is None
+    assert execution.pending_approval is None and execution.stop_reason == StopReason.COMPLETED
 
 
 def test_budget_is_applied_before_dispatch_even_if_the_tool_is_valid():
@@ -350,8 +445,7 @@ def test_real_scope_rejects_reversal_and_balance_before_dispatch():
     validation = tool_calling_validation
 
     def prepare(context):
-        name = "estorno" if context.iteration == 1 else "consultar_saldo"
-        args = {"entry_id": "ficticio", "reason": "ficticio"} if name == "estorno" else {"account_code": "1.1.01"}
+        name, args = REVERSE if context.iteration == 1 else ("consultar_saldo", {"account_code": "1.1.01"})
         raw = AIMessage(content="", usage_metadata=USAGE, tool_calls=[
             {"name": name, "id": f"call_{context.iteration}", "args": args},
         ])
