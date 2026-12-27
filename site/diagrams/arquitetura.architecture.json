@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "AccountingAgent · arquitetura",
+    "locale": "pt-BR",
+    "output": "arquitetura.html"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "facts",
+      "type": "external",
+      "label": "Operação fictícia",
+      "sublabel": "tools/accounting.py · OperationFacts"
+    },
+    {
+      "id": "loop",
+      "type": "backend",
+      "label": "Agent Loop",
+      "sublabel": "agents/loop.py · agents/state.py"
+    },
+    {
+      "id": "adapter",
+      "type": "backend",
+      "label": "Adaptadores LLM",
+      "sublabel": "llm/tool_calling.py · llm/structured.py"
+    },
+    {
+      "id": "budget",
+      "type": "security",
+      "label": "Orçamento",
+      "sublabel": "llm/budget.py · BudgetUsage"
+    },
+    {
+      "id": "tools",
+      "type": "backend",
+      "label": "Ferramentas e regras",
+      "sublabel": "tools/registry.py · tools/accounting.py"
+    },
+    {
+      "id": "human",
+      "type": "external",
+      "label": "Supervisão",
+      "sublabel": "agents/loop.py · resolve_approval"
+    }
+  ],
+  "connections": [
+    {
+      "id": "intake",
+      "from": "facts",
+      "to": "loop",
+      "label": "Fatos confirmados"
+    },
+    {
+      "id": "prepare",
+      "from": "loop",
+      "to": "adapter",
+      "label": "Prepara decisão"
+    },
+    {
+      "id": "cost",
+      "from": "loop",
+      "to": "budget",
+      "label": "Verifica e observa uso"
+    },
+    {
+      "id": "dispatch",
+      "from": "loop",
+      "to": "tools",
+      "label": "Despacha decisão válida"
+    },
+    {
+      "id": "approval",
+      "from": "loop",
+      "to": "human",
+      "label": "Solicita decisão vinculada"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Estado contábil em memória",
+      "items": [
+        "O catálogo precede o despacho. As regras contábeis validam a proposta e preservam o original no estorno."
+      ]
+    }
+  ]
+}

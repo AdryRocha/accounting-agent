@@ -1,0 +1,122 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "AccountingAgent · Agent Loop",
+    "locale": "pt-BR",
+    "output": "agent-loop.html"
+  },
+  "lanes": [
+    {
+      "id": "loop",
+      "label": "Agent Loop"
+    },
+    {
+      "id": "policy",
+      "label": "Aprovação e parada"
+    }
+  ],
+  "mainPath": [
+    "prepare",
+    "usage",
+    "dispatch",
+    "next"
+  ],
+  "nodes": [
+    {
+      "id": "prepare",
+      "lane": "loop",
+      "col": 0,
+      "type": "backend",
+      "label": "Preparar chamada",
+      "sublabel": "agents/loop.py · _next_reply",
+      "width": 205
+    },
+    {
+      "id": "usage",
+      "lane": "loop",
+      "col": 1,
+      "type": "security",
+      "label": "Orçamento e uso",
+      "sublabel": "llm/budget.py",
+      "width": 205
+    },
+    {
+      "id": "dispatch",
+      "lane": "loop",
+      "col": 2,
+      "type": "backend",
+      "label": "Validar e executar",
+      "sublabel": "agents/loop.py · _execute",
+      "width": 205
+    },
+    {
+      "id": "next",
+      "lane": "loop",
+      "col": 3,
+      "type": "backend",
+      "label": "Registrar e reavaliar",
+      "sublabel": "agents/loop.py · run",
+      "width": 205
+    },
+    {
+      "id": "stop",
+      "lane": "policy",
+      "col": 1,
+      "type": "security",
+      "label": "Encerrar com motivo",
+      "sublabel": "agents/state.py · StopReason",
+      "width": 205
+    },
+    {
+      "id": "approval",
+      "lane": "policy",
+      "col": 2,
+      "type": "security",
+      "label": "Pausa para aprovação",
+      "sublabel": "agents/loop.py · resolve_approval",
+      "width": 205
+    }
+  ],
+  "edges": [
+    {
+      "id": "prepared",
+      "from": "prepare",
+      "to": "usage",
+      "variant": "emphasis"
+    },
+    {
+      "id": "valid",
+      "from": "usage",
+      "to": "dispatch",
+      "variant": "default"
+    },
+    {
+      "id": "outcome",
+      "from": "dispatch",
+      "to": "next",
+      "variant": "emphasis"
+    },
+    {
+      "id": "budget_stop",
+      "from": "usage",
+      "to": "stop",
+      "variant": "security"
+    },
+    {
+      "id": "pause",
+      "from": "dispatch",
+      "to": "approval",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Resultado da iteração",
+      "items": [
+        "O laço volta a preparar uma decisão quando há continuidade. A parada explícita exige o resultado esperado."
+      ]
+    }
+  ]
+}

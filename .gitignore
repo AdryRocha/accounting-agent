@@ -172,7 +172,26 @@ conda-meta/
 .ropeproject
 
 # mkdocs/Zensical documentation
-/site
+# Fontes do portal GDOC.1, com o restante de site/ reservado a artefatos locais.
+/site/*
+!/site/README.md
+!/site/build.py
+!/site/index.html
+!/site/style.css
+!/site/portal.js
+!/site/verify.py
+!/site/archify/
+/site/archify/*
+!/site/archify/arquitetura.html
+!/site/archify/agent-loop.html
+!/site/archify/archify-apache.txt
+!/site/archify/archify-mit.txt
+!/site/archify/archify-notice.txt
+!/site/archify/third-party-notices.txt
+!/site/diagrams/
+/site/diagrams/*
+!/site/diagrams/arquitetura.architecture.json
+!/site/diagrams/agent-loop.workflow.json
 
 # mypy
 .mypy_cache/

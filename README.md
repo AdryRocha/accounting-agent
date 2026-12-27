@@ -1,5 +1,9 @@
 # AccountingAgent
 
+**Engenharia de Agentes de IA aplicada à Contabilidade**
+
+[GitHub](https://github.com/AdryRocha/accounting-agent) · [Arquitetura](docs/arquitetura.md) · [Guia do código](docs/guia-do-codigo.md) · [Estudos](docs/curso/mapa-aulas.md) · [ADRs](docs/adr/README.md) · [Portal](site/README.md) · [Roadmap](docs/roadmap.md)
+
 ![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-306998)
 ![LangChain](https://img.shields.io/badge/LangChain-integração-235347)
 ![UV 0.13.12 no Dev Container](https://img.shields.io/badge/UV-0.13.12-654ff0)
@@ -13,8 +17,8 @@ O **AccountingAgent (MeuAssistenteContábil)** é um projeto educacional e exper
 | --- | --- |
 | **v0.1.0** | Integração inicial com LLM e experimentos da Aula 1. |
 | **v0.2.0** | Versão publicada anteriormente e presente na tag local. Integração da Aula 2 com Agent Loop, estado, orçamento e aprovação humana. |
-| **Aula 3** | Exercício acadêmico concluído. Os resultados pertencem aos notebooks. |
-| **v0.3.0** | Candidata à publicação. Function Calling integrado, 157 testes offline e uma validação real supervisionada aprovada. |
+| **v0.3.0** | Baseline publicado conforme o encerramento de GPUB.4. Function Calling integrado, 157 testes offline e uma validação real supervisionada registrada. [Código da tag](https://github.com/AdryRocha/accounting-agent/tree/v0.3.0) |
+| **G03-A local** | Aprovado pela supervisão humana, com 173 testes offline e oito critérios acadêmicos atendidos no repositório. [Evidências](docs/gates/G03-A.md) |
 
 ## Funcionalidades
 
@@ -26,10 +30,10 @@ O **AccountingAgent (MeuAssistenteContábil)** é um projeto educacional e exper
 - Estima o custo antes de uma chamada, contabiliza o uso observado e interrompe diante de limites ou consumo desconhecido.
 - Registra um lançamento fictício em memória e exige confirmação do resultado para concluir com sucesso.
 
-O escopo cobre aprendizagem e experimentação. Escrituração oficial, persistência contábil, apuração tributária e uso profissional em produção ficam fora da versão atual.
-
 - Oferece seis ferramentas autorizadas em Function Calling e devolve resultados correlacionados com `ToolMessage`.
 - Valida estorno integral fictício em memória com aprovação humana explícita e preservação do original. O estorno foi exercitado offline.
+
+O escopo cobre aprendizagem e experimentação. Escrituração oficial, persistência contábil, apuração tributária e uso profissional em produção ficam fora da versão atual.
 
 ## Arquitetura
 
@@ -54,6 +58,10 @@ flowchart TD
     J --> K["Observação ou ToolMessage correlacionada"]
     K --> B
     H -->|Esclarecimento ou finalização| X
+    classDef execution fill:#d9eee4,stroke:#26765d,color:#14352d
+    classDef decision fill:#f6e9cf,stroke:#945a24,color:#452b18
+    class B,C,F,G,H,J,K execution
+    class D,I,X decision
 ```
 
 O diagrama mostra o caminho com orçamento. O loop também aceita um decisor injetado, usado para verificar regras e transições isoladamente. [Arquitetura técnica](docs/arquitetura.md)
@@ -92,13 +100,20 @@ A preparação pode consultar o índice de pacotes. Com o ambiente preparado, ex
 
 Os comandos offline usam respostas simuladas e dispensam credenciais. Para um experimento real autorizado separadamente, use variáveis de ambiente ou um `.env` local a partir do [modelo de configuração](.env.example). Mantenha a chave de API fora do Git. Os módulos integrados selecionam o modo real com a opção explícita `--execute-real`. O caminho com ferramentas exige terminal interativo para a aprovação.
 
+No cenário offline de Function Calling, o laço consulta contas e saldo e registra a proposta de R$ 12,30 após aprovação simulada. Na evolução local G03-A, a chamada abaixo solicita o estorno do único original da execução. O laço aguarda nova aprovação antes de acrescentar a contrapartida e exige `finalizar` para concluir.
+
+```json
+{"name":"estornar_lancamento","args":{"numero_lancamento":1,"motivo":"Correção fictícia do exercício."}}
+```
+
 ## Evidências
 
 | Origem | Verificação | Execução real registrada |
 | --- | --- | --- |
 | **v0.1.0 · Aula 1** | 7 testes offline aprovados. | 5 chamadas nos experimentos. |
 | **v0.2.0 · Aula 2** | 107 testes offline aprovados. | 4 chamadas na validação integrada, 5.792 tokens observados e custo estimado de USD 0,0006824. |
-| **v0.3.0 · candidata** | 157 testes offline aprovados, com 107 preservados e 50 novos. | 4 chamadas, 2.691 tokens observados e custo estimado de USD 0,0003991. |
+| **v0.3.0 · publicada** | 157 testes offline aprovados, com 107 preservados e 50 novos. | 4 chamadas, 2.691 tokens observados e custo estimado de USD 0,0003991. |
+| **G03-A · local** | 173 testes offline aprovados, com 157 preservados e 16 novos. Oito critérios acadêmicos verificados. | Validação offline com respostas simuladas. |
 | **Aula 3 · exercício acadêmico** | 4 notebooks concluídos e 8 testes oficiais aprovados no exercício principal, conforme resultados informados pela responsável. | 4 chamadas, 1.906 tokens observados e custo estimado de USD 0,0002502. |
 
 Os custos usam tarifas didáticas. O faturamento efetivo da validação da v0.2.0 ficou sem conferência. Cada execução tem cenário e configuração próprios, portanto os números descrevem os respectivos experimentos. [G01](docs/gates/G01.md) · [G02](docs/gates/G02.md) · [G03](docs/gates/G03.md) · [Registro experimental](docs/experimentos.md) · [Aula 3 e roadmap](docs/roadmap.md)

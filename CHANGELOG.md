@@ -1,6 +1,11 @@
 # Changelog
 
-## v0.3.0 — Candidata à publicação
+## Alterações posteriores à v0.3.0
+
+- [G03-A](docs/gates/G03-A.md) — Contrato acadêmico `estornar_lancamento`, retentativas tipadas de leitura, oito critérios acadêmicos atendidos e 173 testes offline aprovados.
+- [GDOC.1](docs/gates/GDOC.1.md) e [GDOC.2](docs/gates/GDOC.2.md) — Documentação profissional, especificações, ADRs, portal com Markmap e Archify, gráficos experimentais e workflow manual para futura publicação no GitHub Pages.
+
+## v0.3.0 — Publicada
 
 - Function Calling com seis ferramentas autorizadas, Pydantic, JSON Schema e resultados correlacionados em `ToolMessage`.
 - Reutilização de Agent Loop, orçamento e aprovação. Proteção contra duplicidade e estorno integral em memória, validado offline e vinculado ao original.

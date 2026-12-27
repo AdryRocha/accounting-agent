@@ -19,9 +19,10 @@ Os números da Aula 3 descrevem a execução acadêmica informada. Os cenários 
 | --- | --- |
 | v0.1.0 | Integração inicial com LLM, sete testes offline aprovados e cinco chamadas reais nos experimentos. |
 | v0.2.0 | Agent Loop, estado, saída estruturada, controle de orçamento, validação determinística e aprovação humana. Validação integrada com 107 testes offline aprovados e uma execução real registrada. |
-| v0.3.0 | Candidata à publicação. Function Calling, catálogo autorizado, tratamento de erros e estorno com preservação do histórico. 157 testes offline e uma execução real supervisionada. [G03](gates/G03.md) |
-| Engenharia e documentação | ADRs, matriz de rastreabilidade e mapas mentais autorais usando Markmap. |
+| v0.3.0 | Baseline publicado conforme GPUB.4. Function Calling, catálogo autorizado, tratamento de erros e estorno com preservação do histórico. 157 testes offline e uma execução real supervisionada. [G03](gates/G03.md) |
+| G03-A local | Aprovado com 173 testes offline e oito critérios acadêmicos atendidos. [G03-A](gates/G03-A.md) |
+| Engenharia e documentação | ADRs, mapa autoral, especificações e portal estático preparados no GDOC.1. [GDOC.1](gates/GDOC.1.md) |
 | Reprodutibilidade | Laboratório experimental e integração contínua com testes offline, sem chamadas reais à API. |
-| Portfólio | GitHub Pages com identidade visual original, condicionado à autorização de publicação e às revisões de privacidade, autoria e conteúdo remoto. |
+| Portfólio | Artefato estático local preparado para revisão. A ativação do GitHub Pages depende de autorização específica. [Operação do portal](../site/README.md) |
 
-A [arquitetura atual](arquitetura.md) descreve os caminhos JSON e Function Calling. A v0.2.0 segue como última versão publicada. Os itens planejados têm execução condicionada à aprovação humana.
+A [arquitetura atual](arquitetura.md) descreve os caminhos JSON e Function Calling. Os itens planejados têm execução condicionada à aprovação humana.

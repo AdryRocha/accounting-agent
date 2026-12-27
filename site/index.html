@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Portfólio educacional do AccountingAgent em Python e LangChain.">
+  <title>AccountingAgent · Portfólio técnico</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="portal.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <a class="brand" href="#conteudo"><span class="brand-icon" aria-hidden="true">≡</span> AccountingAgent <span class="brand-subtitle">— MeuAssistenteContábil</span></a>
+    <a class="github" href="{{github}}">GitHub</a>
+    <label class="theme">Tema
+      <select id="tema"><option value="system">Sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select>
+    </label>
+  </header>
+  <div class="layout">
+    <nav aria-label="Seções do portfólio">
+      <a href="#arquitetura">Arquitetura</a><a href="#estudos">Estudos</a>
+      <a href="#codigo">Código</a><a href="#gates">Gates</a><a href="#adrs">ADRs</a>
+      <a href="#experimentos">Experimentos</a><a href="#seguranca">Segurança</a><a href="#roadmap">Roadmap</a>
+    </nav>
+    <main id="conteudo" tabindex="-1">
+      <section class="hero" aria-labelledby="titulo">
+        <p class="eyebrow">Python · LangChain · I2A2 Brasil</p>
+        <h1 id="titulo">Engenharia de Agentes de IA aplicada à Contabilidade</h1>
+        <p>Projeto educacional com dados fictícios. O AccountingAgent explora como um modelo propõe ações e como a aplicação valida argumentos, controla custos e vincula efeitos contábeis simulados à supervisão humana.</p>
+        <div class="metrics">
+          <div><strong>157</strong><span>testes offline na v0.3.0 publicada</span></div>
+          <div><strong>173</strong><span>testes offline no G03-A local</span></div>
+          <div><strong>8</strong><span>critérios acadêmicos atendidos no G03-A</span></div>
+        </div>
+      </section>
+      <section id="arquitetura">
+        <h2>Arquitetura</h2>
+        <p>Abra cada etapa para ver a responsabilidade, o efeito e o ponto de entrada no código.</p>
+        <div class="diagram-grid">
+          <article class="diagram">
+            <h3>Componentes e dependências</h3>
+            <ol>
+              <li><details><summary>Origem · cenário fictício</summary><p>`OperationFacts` reúne valor e contas confirmados. <a href="{{code}}/tools/accounting.py">tools/accounting.py</a></p></details></li>
+              <li><details><summary>Coordenação · Agent Loop</summary><p>`AgentState` mantém o progresso e `AgentLoop` controla as transições. <a href="{{code}}/agents/loop.py">agents/loop.py</a> · <a href="{{code}}/agents/state.py">agents/state.py</a></p></details></li>
+              <li><details><summary>Interpretação · adaptadores LLM</summary><p>JSON Mode e Function Calling produzem decisões validadas. <a href="{{code}}/llm/structured.py">llm/structured.py</a> · <a href="{{code}}/llm/tool_calling.py">llm/tool_calling.py</a></p></details></li>
+              <li><details><summary>Execução · contratos e regras</summary><p>O catálogo delimita ferramentas, e as regras produzem efeitos fictícios em memória. <a href="{{code}}/tools/registry.py">tools/registry.py</a> · <a href="{{code}}/tools/accounting.py">tools/accounting.py</a></p></details></li>
+            </ol>
+          </article>
+          <article class="diagram">
+            <h3>Agent Loop · uma iteração</h3>
+            <ol>
+              <li><details><summary>Preparar e autorizar custo</summary><p>`PreparedCall` reserva uma estimativa. `BudgetUsage.permits` controla a admissão. <a href="{{code}}/llm/budget.py">llm/budget.py</a></p></details></li>
+              <li><details><summary>Observar uso e validar decisão</summary><p>Uso conhecido e limite disponível permitem interpretar o retorno. Erros correlacionáveis retornam ao modelo. <a href="{{code}}/agents/loop.py">agents/loop.py</a></p></details></li>
+              <li><details><summary>Executar ou pausar para aprovação</summary><p>`_execute` aplica regras, e `resolve_approval` consome a autorização vinculada à proposta. <a href="{{code}}/agents/loop.py">agents/loop.py</a></p></details></li>
+              <li><details><summary>Continuar ou encerrar</summary><p>`StopReason` distingue conclusão, limites, falhas e necessidade de esclarecimento. <a href="{{code}}/agents/state.py">agents/state.py</a></p></details></li>
+            </ol>
+          </article>
+        </div>
+        <ul class="link-list">
+          <li><a href="archify/arquitetura.html">Explorar arquitetura no Archify</a></li>
+          <li><a href="archify/agent-loop.html">Explorar Agent Loop no Archify</a></li>
+          <li><a href="{{repo}}/docs/arquitetura.md">Arquitetura detalhada e diagramas Mermaid</a></li>
+          <li><a href="archify/archify-notice.txt">Avisos de redistribuição do Archify</a></li>
+        </ul>
+      </section>
+      <section id="estudos">
+        <h2>Estudos · 24 aulas</h2>
+        <p>As Aulas 1 a 3 têm sínteses autorais. As 21 posições restantes aguardam estudo e definição de conteúdo.</p>
+        <button id="ativar-mapa" type="button" hidden>Carregar visual interativo Markmap</button>
+        <p id="estado-mapa" role="status"></p>
+        <svg id="markmap" aria-label="Mapa mental das aulas" hidden></svg>
+        {{map_outline}}
+      </section>
+      <section id="codigo">
+        <h2>Código</h2>
+        <p>Comece pelo estado e pelo Agent Loop. Acompanhe a preparação das chamadas, a validação dos contratos e os efeitos em memória.</p>
+        <ul class="link-list">
+          <li><a href="{{tree}}/src/accounting_agent/agents">Agent Loop, estado e políticas</a></li>
+          <li><a href="{{tree}}/src/accounting_agent/llm">Adaptadores, orçamento e validações</a></li>
+          <li><a href="{{tree}}/src/accounting_agent/tools">Ferramentas e regras contábeis fictícias</a></li>
+          <li><a href="{{tree}}/tests">Testes offline do baseline</a></li>
+        </ul>
+        <p>Execute a demonstração no ambiente local preparado.</p>
+        <pre><code>uv run --offline --locked --no-sync python -m accounting_agent.llm.tool_calling_validation</code></pre>
+      </section>
+      <section id="gates">
+        <h2>Gates</h2>
+        <dl class="ledger">
+          <div><dt><a href="{{repo}}/docs/gates/G01.md">G01 · Aula 1</a></dt><dd>Integração inicial e variabilidade do modelo.</dd></div>
+          <div><dt><a href="{{repo}}/docs/gates/G02.md">G02 · Aula 2</a></dt><dd>Saída estruturada, Agent Loop, aprovação e orçamento.</dd></div>
+          <div><dt><a href="{{repo}}/docs/gates/G03.md">G03 · Aula 3</a></dt><dd>Function Calling e validação real supervisionada na v0.3.0.</dd></div>
+          <div><dt><a href="registros/G03-A.html">G03-A · evolução local aprovada</a></dt><dd>Estorno com referência numérica, 173 testes offline e oito critérios acadêmicos.</dd></div>
+          <div><dt><a href="registros/GDOC.1.html">GDOC.1 · documentação aprovada</a></dt><dd>Guia didático, ADRs, mapa de estudos e primeira versão do portal.</dd></div>
+          <div><dt><a href="registros/GDOC.2.html">GDOC.2 · preparação para publicação</a></dt><dd>Archify, evidências visuais e workflow do GitHub Pages.</dd></div>
+        </dl>
+      </section>
+      <section id="adrs">
+        <h2>Architecture Decision Records</h2>
+        {{adr_cards}}
+      </section>
+      <section id="experimentos">
+        <h2>Experimentos</h2>
+        <div class="charts">
+          <figure>
+            <figcaption>Testes offline aprovados</figcaption>
+            <div class="chart-row"><label for="tests-020">v0.2.0</label><meter id="tests-020" max="173" value="107">107</meter><strong>107</strong></div>
+            <div class="chart-row"><label for="tests-030">v0.3.0</label><meter id="tests-030" max="173" value="157">157</meter><strong>157</strong></div>
+            <div class="chart-row"><label for="tests-g03a">G03-A</label><meter id="tests-g03a" max="173" value="173">173</meter><strong>173</strong></div>
+          </figure>
+          <figure>
+            <figcaption>Tokens observados</figcaption>
+            <div class="chart-row"><label for="tokens-020">v0.2.0</label><meter id="tokens-020" max="5792" value="5792">5792</meter><strong>5.792</strong></div>
+            <div class="chart-row"><label for="tokens-030">v0.3.0</label><meter id="tokens-030" max="5792" value="2691">2691</meter><strong>2.691</strong></div>
+          </figure>
+          <figure>
+            <figcaption>Custo estimado em USD</figcaption>
+            <div class="chart-row"><label for="cost-020">v0.2.0</label><meter id="cost-020" max="0.0006824" value="0.0006824">0.0006824</meter><strong>0.0006824</strong></div>
+            <div class="chart-row"><label for="cost-030">v0.3.0</label><meter id="cost-030" max="0.0006824" value="0.0003991">0.0003991</meter><strong>0.0003991</strong></div>
+          </figure>
+        </div>
+        <p>A contagem de testes acompanha versões e escopos diferentes. Os dados de tokens e custo vêm de duas execuções históricas com cenários e configurações próprios, sem protocolo comum de comparação. Os valores em USD usam tarifas didáticas e não representam faturamento conferido nem medem ganho de eficiência.</p>
+        <a href="{{repo}}/docs/experimentos.md">Consultar evidências históricas</a>
+      </section>
+      <section id="seguranca">
+        <h2>Segurança</h2>
+        <p>Os exemplos do portal usam dados fictícios. O fluxo da aplicação inclui validação determinística, catálogo autorizado, aprovação vinculada à proposta e limites de orçamento. A preparação do site seleciona arquivos publicáveis explicitamente.</p>
+        <a href="{{repo}}/SECURITY.md">Política de segurança do projeto</a>
+      </section>
+      <section id="roadmap">
+        <h2>Roadmap</h2>
+        <ol class="timeline">
+          <li><strong><a href="{{github}}/tree/v0.1.0">v0.1.0 · G01</a></strong><span class="milestone published">Publicado</span><p>Integração inicial e experimentos com LLM.</p></li>
+          <li><strong><a href="{{github}}/tree/v0.2.0">v0.2.0 · G02</a></strong><span class="milestone published">Publicado</span><p>Agent Loop, JSON Mode e orçamento.</p></li>
+          <li><strong><a href="{{tree}}">v0.3.0 · G03</a></strong><span class="milestone published">Publicado</span><p>Function Calling, supervisão e estorno fictício.</p></li>
+          <li><strong><a href="registros/G03-A.html">G03-A</a></strong><span class="milestone complete">Concluído</span><p>Aderência acadêmica aprovada com 173 testes offline.</p></li>
+          <li><strong><a href="registros/GDOC.1.html">GDOC.1</a></strong><span class="milestone complete">Concluído</span><p>Portfólio, guia e documentação aprovados.</p></li>
+          <li><strong><a href="registros/GDOC.2.html">GDOC.2</a></strong><span class="milestone planned">Em revisão</span><p>Preparação final e workflow de publicação.</p></li>
+          <li><strong>GitHub Pages e próximos Gates</strong><span class="milestone planned">Planejado</span><p>Publicação condicionada à autorização final. Evolução conforme requisitos oficiais do curso.</p></li>
+        </ol>
+        <a href="{{repo}}/docs/roadmap.md">Consultar os marcos históricos</a>
+      </section>
+    </main>
+  </div>
+  <footer><a href="#conteudo">Voltar ao início</a> <a href="{{tree}}">Código publicado da v0.3.0</a></footer>
+</body>
+</html>
