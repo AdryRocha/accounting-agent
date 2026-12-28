@@ -1,2 +1,25 @@
 # Padroniza os finais de linha dos arquivos de texto.
 * text=auto eol=lf
+
+# HTML renderizado pelo Archify com runtime e bibliotecas incorporados.
+/site/archify/arquitetura.html linguist-generated linguist-vendored
+/site/archify/agent-loop.html linguist-generated linguist-vendored
+
+# Avisos redistribuídos com a cópia do runtime do Archify.
+/site/archify/archify-apache.txt linguist-vendored
+/site/archify/archify-mit.txt linguist-vendored
+/site/archify/archify-notice.txt linguist-vendored
+/site/archify/third-party-notices.txt linguist-vendored
+
+# Capturas de visualizações renderizadas para o README.
+/docs/assets/identidade/archify-arquitetura.png linguist-generated
+/docs/assets/identidade/archify-agent-loop.png linguist-generated
+/docs/assets/identidade/markmap.png linguist-generated
+/docs/assets/identidade/resultados.png linguist-generated
+
+# Documentação Markdown. As fontes de código e do portal mantêm sua detecção.
+/README.md linguist-documentation
+/CHANGELOG.md linguist-documentation
+/docs/**/*.md linguist-documentation
+/.specify/**/*.md linguist-documentation
+/site/README.md linguist-documentation

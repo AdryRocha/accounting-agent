@@ -15,6 +15,7 @@ O AccountingAgent processa uma descrição fictícia e fatos estruturados fornec
 ## Adaptadores e regras compartilhadas
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#DBEAFE","primaryTextColor":"#0B162C","primaryBorderColor":"#2563EB","lineColor":"#2563EB","edgeLabelBackground":"#F8FAFC"}}}%%
 flowchart LR
     F["Fatos fictícios e estado"] --> L["Agent Loop"]
     L --> O["Orçamento preventivo"]
@@ -37,6 +38,7 @@ O [adaptador JSON](../src/accounting_agent/llm/structured.py) valida a decisão 
 ## Ciclo de aprovação
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"actorBkg":"#DBEAFE","actorTextColor":"#0B162C","actorBorder":"#2563EB","signalColor":"#2563EB","signalTextColor":"#153C65","labelBoxBkgColor":"#F8FAFC","labelTextColor":"#0B162C","loopTextColor":"#153C65"}}}%%
 sequenceDiagram
     participant M as Modelo ou simulação
     participant L as Agent Loop
@@ -66,6 +68,7 @@ O caminho com orçamento prepara a chamada localmente, compara a projeção com 
 ## Ciclo 1 · Planning & Execution
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#DBEAFE","primaryTextColor":"#0B162C","primaryBorderColor":"#2563EB","lineColor":"#2563EB","edgeLabelBackground":"#F8FAFC"}}}%%
 flowchart TD
     A["Enunciado livre e premissa separada"] --> P["Planner JSON via LangChain"]
     P --> B["Mede uso no orçamento compartilhado"]
@@ -80,6 +83,8 @@ flowchart TD
     H -->|Aprovada| E["Registra um lançamento em memória"]
     E --> F["Function Calling · finalizar"]
     F --> T["Relatório com resultado, histórico e justificativa"]
+    classDef checkpoint fill:#153C65,stroke:#46C5ED,color:#F8FAFC
+    class V,H,S checkpoint
 ```
 
 O [Planner](../src/accounting_agent/llm/planner.py) emite um plano JSON ou uma pergunta. O [PlanningLoop](../src/accounting_agent/agents/planning_loop.py) reutiliza o Agent Loop e mede o consumo antes de interpretar cada retorno. O Executor habilita uma ferramenta por etapa. O catálogo oficial chega no resultado de `consultar_plano_de_contas`. A proposta aguarda aprovação depois da conferência de contas, evidência e igualdade entre débitos e créditos.

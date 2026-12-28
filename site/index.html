@@ -12,7 +12,7 @@
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <header class="site-header">
-    <a class="brand" href="#conteudo"><span class="brand-icon" aria-hidden="true">≡</span> AccountingAgent <span class="brand-subtitle">— MeuAssistenteContábil</span></a>
+    <a class="brand" href="#conteudo"><img class="brand-icon" src="assets/logo.png" width="34" height="34" alt=""><span>AccountingAgent <span class="brand-subtitle">— MeuAssistenteContábil</span></span></a>
     <a class="github" href="{{github}}">GitHub</a>
     <label class="theme">Tema
       <select id="tema"><option value="system">Sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select>
@@ -31,6 +31,7 @@
         <p>Projeto educacional com dados fictícios. O AccountingAgent explora como um modelo propõe ações e como a aplicação valida argumentos, controla custos e vincula efeitos contábeis simulados à supervisão humana.</p>
         <div class="metrics">
           <div><strong>192</strong><span>testes offline na v0.4.0 publicada</span></div>
+          <div><strong>8</strong><span>requisitos acadêmicos verificados no Ciclo 1</span></div>
           <div><strong>3</strong><span>operações fictícias concluídas em sessões reais supervisionadas</span></div>
           <div><strong>2</strong><span>sessões reais encerradas com pedido de esclarecimento</span></div>
         </div>
@@ -128,6 +129,24 @@
         <p>A contagem de testes acompanha versões e escopos diferentes. Os dados de tokens e custo vêm de duas execuções históricas com cenários e configurações próprios, sem protocolo comum de comparação. Os valores em USD usam tarifas didáticas e não representam faturamento conferido nem medem ganho de eficiência.</p>
         <h3>Ciclo 1 · cinco sessões reais</h3>
         <p>A, B2 e C2 concluíram após aprovação humana. B1 e C1 encerraram com pedidos de esclarecimento antes das ferramentas. As sessões somaram 14 chamadas e 10.089 tokens, com custo estimado didático de USD 0,0017165.</p>
+        <div class="charts">
+          <figure>
+            <figcaption>Tokens por sessão</figcaption>
+            <div class="chart-row"><label for="c1-token-a">A</label><meter id="c1-token-a" max="2936" value="2936">2936</meter><strong>2.936</strong></div>
+            <div class="chart-row"><label for="c1-token-b1">B1</label><meter id="c1-token-b1" max="2936" value="771">771</meter><strong>771</strong></div>
+            <div class="chart-row"><label for="c1-token-c1">C1</label><meter id="c1-token-c1" max="2936" value="687">687</meter><strong>687</strong></div>
+            <div class="chart-row"><label for="c1-token-b2">B2</label><meter id="c1-token-b2" max="2936" value="2835">2835</meter><strong>2.835</strong></div>
+            <div class="chart-row"><label for="c1-token-c2">C2</label><meter id="c1-token-c2" max="2936" value="2860">2860</meter><strong>2.860</strong></div>
+          </figure>
+          <figure>
+            <figcaption>Custo estimado por sessão em USD</figcaption>
+            <div class="chart-row"><label for="c1-cost-a">A</label><meter id="c1-cost-a" max="0.0005096" value="0.0005096">0.0005096</meter><strong>0.0005096</strong></div>
+            <div class="chart-row"><label for="c1-cost-b1">B1</label><meter id="c1-cost-b1" max="0.0005096" value="0.0001463">0.0001463</meter><strong>0.0001463</strong></div>
+            <div class="chart-row"><label for="c1-cost-c1">C1</label><meter id="c1-cost-c1" max="0.0005096" value="0.0001007">0.0001007</meter><strong>0.0001007</strong></div>
+            <div class="chart-row"><label for="c1-cost-b2">B2</label><meter id="c1-cost-b2" max="0.0005096" value="0.0004895">0.0004895</meter><strong>0.0004895</strong></div>
+            <div class="chart-row"><label for="c1-cost-c2">C2</label><meter id="c1-cost-c2" max="0.0005096" value="0.0004704">0.0004704</meter><strong>0.0004704</strong></div>
+          </figure>
+        </div>
         <ul class="link-list">
           <li><a href="registros/G04.5.html">A · aluguel e aprovação</a></li>
           <li><a href="registros/G04.5-comparativo.html">B1 e C1 · esclarecimentos</a></li>
@@ -142,6 +161,14 @@
       </section>
       <section id="roadmap">
         <h2>Roadmap</h2>
+        <ol class="cycles" aria-label="Ciclos do curso">
+          <li><strong><a href="registros/G04.6.html">Ciclo 1</a></strong><span>Concluído</span></li>
+          <li><strong>Ciclo 2</strong><span>Planejado</span></li>
+          <li><strong>Ciclo 3</strong><span>Planejado</span></li>
+          <li><strong>Ciclo 4</strong><span>Planejado</span></li>
+          <li><strong>Ciclo 5</strong><span>Planejado</span></li>
+          <li><strong>Ciclo 6</strong><span>Planejado</span></li>
+        </ol>
         <ol class="timeline">
           <li><strong><a href="{{github}}/tree/v0.1.0">v0.1.0 · G01</a></strong><span class="milestone published">Publicado</span><p>Integração inicial e experimentos com LLM.</p></li>
           <li><strong><a href="{{github}}/tree/v0.2.0">v0.2.0 · G02</a></strong><span class="milestone published">Publicado</span><p>Agent Loop, JSON Mode e orçamento.</p></li>

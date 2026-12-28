@@ -1,13 +1,19 @@
 # AccountingAgent
 
+[![AccountingAgent — MeuAssistenteContábil. Engenharia de agentes aplicada à contabilidade fictícia.](docs/assets/identidade/banner.png)](https://adryrocha.github.io/accounting-agent/)
+
 **Engenharia de Agentes de IA aplicada à Contabilidade**
 
 [GitHub](https://github.com/AdryRocha/accounting-agent) · [Arquitetura](docs/arquitetura.md) · [Guia do código](docs/guia-do-codigo.md) · [Estudos](docs/curso/mapa-aulas.md) · [ADRs](docs/adr/README.md) · [Portal](site/README.md) · [Roadmap](docs/roadmap.md)
 
-![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-306998)
-![LangChain](https://img.shields.io/badge/LangChain-integração-235347)
-![UV 0.13.12 no Dev Container](https://img.shields.io/badge/UV-0.13.12-654ff0)
-![Licença MIT](https://img.shields.io/badge/licença-MIT-006b63)
+![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-2563EB?labelColor=0B162C)
+![LangChain](https://img.shields.io/badge/LangChain-integração-153C65?labelColor=0B162C)
+![UV 0.13.12 no Dev Container](https://img.shields.io/badge/UV-0.13.12-2563EB?labelColor=0B162C)
+![Licença MIT](https://img.shields.io/badge/licença-MIT-153C65?labelColor=0B162C)
+
+[![192 testes offline](https://img.shields.io/badge/testes_offline-192-2563EB?labelColor=0B162C)](#evidências)
+[![8 requisitos acadêmicos](https://img.shields.io/badge/requisitos_acadêmicos-8-2563EB?labelColor=0B162C)](docs/gates/G04.6.md#matriz-final-dos-oito-requisitos-oficiais)
+[![3 operações fictícias concluídas em sessões reais supervisionadas](https://img.shields.io/badge/operações_supervisionadas_concluídas-3-153C65?labelColor=0B162C)](docs/experimentos.md#ciclo-1--planning--execution)
 
 O **AccountingAgent (MeuAssistenteContábil)** é um projeto educacional e experimental do curso **Engenharia de Agentes de IA em Produção — I2A2 Brasil**, série IA para Experts. O projeto usa operações contábeis fictícias para estudar como um modelo propõe ações, como a aplicação verifica essas propostas e onde uma decisão humana é necessária.
 
@@ -40,6 +46,7 @@ O escopo cobre aprendizagem e experimentação. Escrituração oficial, persist�
 ## Arquitetura
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#DBEAFE","primaryTextColor":"#0B162C","primaryBorderColor":"#2563EB","lineColor":"#2563EB","edgeLabelBackground":"#F8FAFC"}}}%%
 flowchart TD
     A["Descrição fictícia e fatos confirmados"] --> B["Agent Loop e estado"]
     B --> C["Prepara decisão e estima custo"]
@@ -60,13 +67,21 @@ flowchart TD
     J --> K["Observação ou ToolMessage correlacionada"]
     K --> B
     H -->|Esclarecimento ou finalização| X
-    classDef execution fill:#d9eee4,stroke:#26765d,color:#14352d
-    classDef decision fill:#f6e9cf,stroke:#945a24,color:#452b18
+    classDef execution fill:#DBEAFE,stroke:#2563EB,color:#0B162C
+    classDef decision fill:#153C65,stroke:#46C5ED,color:#F8FAFC
     class B,C,F,G,H,J,K execution
     class D,I,X decision
 ```
 
 O diagrama mostra o caminho com orçamento. O loop também aceita um decisor injetado, usado para verificar regras e transições isoladamente. [Arquitetura técnica](docs/arquitetura.md)
+
+### Diagramas interativos
+
+[![Prévia da arquitetura do Ciclo 1 no Archify](docs/assets/identidade/archify-arquitetura.png)](https://adryrocha.github.io/accounting-agent/archify/arquitetura.html)
+
+[![Prévia do Agent Loop no Archify](docs/assets/identidade/archify-agent-loop.png)](https://adryrocha.github.io/accounting-agent/archify/agent-loop.html)
+
+[Arquitetura interativa](https://adryrocha.github.io/accounting-agent/archify/arquitetura.html) · [Agent Loop interativo](https://adryrocha.github.io/accounting-agent/archify/agent-loop.html) · [Arquitetura do Ciclo 1 em Mermaid](docs/arquitetura.md#ciclo-1--planning--execution)
 
 ## Tecnologias e estrutura
 
@@ -81,6 +96,23 @@ O pacote requer Python 3.12 ou superior. LangChain e `langchain-openai` integram
 | [`src/accounting_agent/`](src/accounting_agent/) | Configuração, schemas e plano de contas. `skills/` contém o inicializador do pacote. |
 | [`tests/`](tests/) | Testes offline das três aulas, incluindo contratos, protocolo e integração. |
 | [`docs/`](docs/README.md) | Arquitetura, metodologia, governança, roadmap, Gates e evidências. |
+
+```text
+src/accounting_agent/
+├── agents/                  # Estado, Agent Loop e Executor do Ciclo 1
+│   └── planning_loop.py     # Registra o plano e controla etapas e aprovação
+├── llm/                     # Adaptadores, cliente, orçamento e validação
+│   ├── planner.py           # Prepara e valida a resposta JSON do Planner
+│   └── tool_calling.py      # Valida e correlaciona as chamadas de ferramentas
+├── tools/                   # Catálogo, contratos e operações fictícias
+├── chart_of_accounts.py     # Planos de contas dos cenários
+├── planning.py              # Contratos de planejamento e validação da ordem
+├── schemas.py               # Decisões estruturadas e montantes em Decimal
+├── config.py                # Configuração da integração
+└── skills/                  # Inicializador do pacote
+```
+
+[Guia didático do código](docs/guia-do-codigo.md)
 
 ## Reprodução com Docker, Dev Container e UV
 
@@ -110,6 +142,8 @@ No cenário offline de Function Calling, o laço consulta contas e saldo e regis
 
 ## Evidências
 
+[![Gráficos de testes offline, tokens observados e custos estimados nos experimentos históricos](docs/assets/identidade/resultados.png)](https://adryrocha.github.io/accounting-agent/#experimentos)
+
 | Origem | Verificação | Execução real registrada |
 | --- | --- | --- |
 | **v0.1.0 · Aula 1** | 7 testes offline aprovados. | 5 chamadas nos experimentos. |
@@ -128,6 +162,29 @@ A aplicação usa fatos fornecidos pela própria simulação. O modelo propõe e
 A governança contábil prevê verificação de fontes oficiais, competência, jurisdição e vigência antes de aplicar regras brasileiras em trabalhos futuros. O material atual usa dados fictícios e tem finalidade educacional. [Governança contábil](docs/governanca-contabil.md) · [Segurança e relato de problemas](SECURITY.md)
 
 O desenvolvimento segue Gates sob governança do [AGENTS.md](AGENTS.md). Cada incremento vincula escopo, requisitos, implementação, verificações, evidências e aprovação humana. O [roadmap](docs/roadmap.md) distingue marcos do curso e do monorepo. O [índice técnico](docs/README.md) reúne a metodologia, a arquitetura e os registros históricos.
+
+| Prática | Onde acompanhar |
+| --- | --- |
+| Gates | [Metodologia](docs/metodologia.md), [índice dos Gates](docs/README.md#gates-e-evidências) e [portal](https://adryrocha.github.io/accounting-agent/#gates). |
+| Spec Kit | [Fluxo de especificação](docs/sdd.md), [constituição](.specify/memory/constitution.md) e [spec do Ciclo 1](.specify/specs/g04-1/spec.md). |
+| ADRs | [Decisões arquiteturais](docs/adr/README.md) e [visualização no portal](https://adryrocha.github.io/accounting-agent/#adrs). |
+
+## Estudos e roadmap dos ciclos
+
+[![Prévia do Markmap das aulas e do desafio do Ciclo 1](docs/assets/identidade/markmap.png)](https://adryrocha.github.io/accounting-agent/#estudos)
+
+[Abrir Markmap interativo](https://adryrocha.github.io/accounting-agent/#estudos) · [Fonte Markdown do mapa](docs/curso/mapa-aulas.md)
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#DBEAFE","primaryTextColor":"#0B162C","primaryBorderColor":"#153C65","lineColor":"#2563EB"}}}%%
+flowchart LR
+    C1["Ciclo 1 · concluído"] --> C2["Ciclo 2 · planejado"] --> C3["Ciclo 3 · planejado"]
+    C3 --> C4["Ciclo 4 · planejado"] --> C5["Ciclo 5 · planejado"] --> C6["Ciclo 6 · planejado"]
+    classDef current fill:#153C65,stroke:#46C5ED,color:#F8FAFC
+    class C1 current
+```
+
+[Roadmap interativo](https://adryrocha.github.io/accounting-agent/#roadmap) · [Marcos e evidências](docs/roadmap.md)
 
 ## Autoria, referências e licença
 

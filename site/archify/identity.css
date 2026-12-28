@@ -1,0 +1,62 @@
+/* Identidade AccountingAgent para o preset padrão dos diagramas Archify. */
+:root[data-preset="classic"][data-theme="light"] {
+  --bg: #F8FAFC;
+  --grid: #DBEAFE;
+  --canvas-dot: #DBEAFE;
+  --text: #0B162C;
+  --text-muted: #153C65;
+  --text-dim: #507295;
+  --text-faint: #456487;
+  --panel: #F8FAFC;
+  --panel-border: #B9CBE3;
+  --lane-fill: #F8FAFC;
+  --lane-stroke: #B9CBE3;
+  --arrow: #456487;
+  --arrow-emphasis: #2563EB;
+  --arrow-security: #153C65;
+  --arrow-dashed: #507295;
+  --mask: #F8FAFC;
+  --reader-accent: #153C65;
+  --backend-fill: #DBEAFE;
+  --backend-stroke: #2563EB;
+  --security-fill: #E8F4FC;
+  --security-stroke: #153C65;
+  --external-fill: #F8FAFC;
+  --external-stroke: #507295;
+  --toolbar-bg: #F8FAFC;
+  --toolbar-border: #B9CBE3;
+  --toolbar-text: #153C65;
+  --toolbar-hover: #DBEAFE;
+  --toolbar-menu-bg: #F8FAFC;
+}
+
+:root[data-preset="classic"][data-theme="dark"] {
+  --bg: #0B162C;
+  --grid: #153C65;
+  --canvas-dot: #153C65;
+  --text: #F8FAFC;
+  --text-muted: #DBEAFE;
+  --text-dim: #9FB9D7;
+  --text-faint: #AFC6E1;
+  --panel: #10213A;
+  --panel-border: #456487;
+  --lane-fill: #10213A;
+  --lane-stroke: #456487;
+  --arrow: #9FB9D7;
+  --arrow-emphasis: #46C5ED;
+  --arrow-security: #DBEAFE;
+  --arrow-dashed: #9FB9D7;
+  --mask: #10213A;
+  --reader-accent: #46C5ED;
+  --backend-fill: #153C65;
+  --backend-stroke: #46C5ED;
+  --security-fill: #1E3555;
+  --security-stroke: #DBEAFE;
+  --external-fill: #10213A;
+  --external-stroke: #9FB9D7;
+  --toolbar-bg: #10213A;
+  --toolbar-border: #456487;
+  --toolbar-text: #DBEAFE;
+  --toolbar-hover: #153C65;
+  --toolbar-menu-bg: #10213A;
+}

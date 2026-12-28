@@ -33,7 +33,7 @@ class Page(HTMLParser):
             if anchor in self.anchors:
                 raise ValueError(f"Identificador repetido: {anchor}")
             self.anchors.add(anchor)
-        key = {"a": "href", "link": "href", "script": "src"}.get(tag)
+        key = {"a": "href", "img": "src", "link": "href", "script": "src"}.get(tag)
         if key and attributes.get(key):
             self.links.add(attributes[key])
 
@@ -51,6 +51,24 @@ def verify(root: Path) -> tuple[int, int]:
 
     pages = {}
     for file in sorted(paths):
+        if file == "assets/logo.png":
+            # A marca é o único binário do pacote. O PNG não deve transportar texto.
+            image = (root / file).read_bytes()
+            if not image.startswith(b"\x89PNG\r\n\x1a\n"):
+                raise ValueError("Formato inválido para a marca do portal.")
+            offset = 8
+            chunk = None
+            while offset + 12 <= len(image):
+                size = int.from_bytes(image[offset:offset + 4], "big")
+                chunk = image[offset + 4:offset + 8]
+                offset += 12 + size
+                if chunk in {b"tEXt", b"zTXt", b"iTXt", b"eXIf"}:
+                    raise ValueError("A marca contém metadados não publicáveis.")
+                if chunk == b"IEND":
+                    break
+            if chunk != b"IEND" or offset != len(image):
+                raise ValueError("Marca PNG truncada ou com conteúdo adicional.")
+            continue
         data = (root / file).read_text(encoding="utf-8")
         if SENSITIVE.search(data):
             raise ValueError(f"Padrão sensível encontrado no artefato: {file}")

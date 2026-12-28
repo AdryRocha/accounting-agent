@@ -72,13 +72,21 @@ activate.addEventListener("click", async () => {
   try {
     for (const asset of assets) await loadScript(asset);
     const data = mapNode(document.querySelector("#mapa-fonte"));
-    canvas.hidden = false;
-    const map = window.markmap.Markmap.create(canvas, { autoFit: true, color: () => "#26765d" });
+    canvas.removeAttribute("hidden");
+    const map = window.markmap.Markmap.create(canvas, {
+      autoFit: true,
+      duration: 0,
+      fitRatio: 0.88,
+      maxWidth: 210,
+      spacingHorizontal: 56,
+      spacingVertical: 9,
+      color: () => "var(--map-branch)",
+    });
     await map.setData(data);
     await map.fit();
     status.textContent = "Use os círculos para expandir ramos. A árvore abaixo também funciona com teclado.";
   } catch {
-    canvas.hidden = true;
+    canvas.setAttribute("hidden", "");
     status.textContent = "O visual Markmap ficou indisponível. Use a árvore expansível abaixo.";
   }
 });

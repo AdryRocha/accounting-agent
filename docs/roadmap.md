@@ -2,6 +2,17 @@
 
 O AccountingAgent segue seis ciclos no mesmo monorepo, com evolução sujeita a escopo aprovado por Gate. Requisitos oficiais dos ciclos futuros serão registrados quando disponibilizados.
 
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#DBEAFE","primaryTextColor":"#0B162C","primaryBorderColor":"#153C65","lineColor":"#2563EB"}}}%%
+flowchart LR
+    A["Ciclo 1 · concluído"] --> B["Ciclo 2 · planejado"] --> C["Ciclo 3 · planejado"]
+    C --> D["Ciclo 4 · planejado"] --> E["Ciclo 5 · planejado"] --> F["Ciclo 6 · planejado"]
+    classDef complete fill:#153C65,stroke:#46C5ED,color:#F8FAFC
+    class A complete
+```
+
+[Linha do tempo interativa](https://adryrocha.github.io/accounting-agent/#roadmap)
+
 ## Marcos acadêmicos
 
 | Marco | Evidência |

@@ -21,7 +21,7 @@ GATES = (
 )
 ARCHIFY_FILES = (
     "arquitetura.html", "agent-loop.html", "archify-apache.txt", "archify-mit.txt",
-    "archify-notice.txt", "third-party-notices.txt",
+    "archify-notice.txt", "third-party-notices.txt", "identity.css",
 )
 RECORDS = {
     **{Path(name).with_suffix(".html").name: ROOT / "docs/adr" / name for name in ADRS},
@@ -29,7 +29,7 @@ RECORDS = {
     "arquitetura.html": ROOT / "docs/arquitetura.md",
 }
 PUBLIC_FILES = frozenset({
-    "index.html", "style.css", "portal.js", ".nojekyll",
+    "index.html", "style.css", "portal.js", ".nojekyll", "assets/logo.png",
     *(f"archify/{name}" for name in ARCHIFY_FILES),
     *(f"registros/{name}" for name in RECORDS),
 })
@@ -127,6 +127,8 @@ def main() -> None:
     (output / "index.html").write_text(page, encoding="utf-8", newline="\n")
     for asset in ("style.css", "portal.js"):
         (output / asset).write_bytes((SITE / asset).read_bytes())
+    (output / "assets").mkdir()
+    (output / "assets/logo.png").write_bytes((ROOT / "docs/assets/identidade/logo.png").read_bytes())
     (output / "archify").mkdir()
     for name in ARCHIFY_FILES:
         (output / "archify" / name).write_bytes((SITE / "archify" / name).read_bytes())

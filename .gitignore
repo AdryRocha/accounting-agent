@@ -188,6 +188,7 @@ conda-meta/
 !/site/archify/archify-mit.txt
 !/site/archify/archify-notice.txt
 !/site/archify/third-party-notices.txt
+!/site/archify/identity.css
 !/site/diagrams/
 /site/diagrams/*
 !/site/diagrams/arquitetura.architecture.json
